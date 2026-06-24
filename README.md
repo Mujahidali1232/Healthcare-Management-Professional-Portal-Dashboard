@@ -99,10 +99,10 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 👨‍💻 Author
 
-**Sana Lashari**
-- GitHub: [@sanalashari03](https://github.com/sanalashari03)
-- Portfolio: [sanalashari.vercel.app](https://personal-portfolio-five-ivory-50.vercel.app/)
-- LinkedIn: [Sana Lashari](https://www.linkedin.com/in/sana-lashari-135999330/)
+**Mujahidali1232**
+- GitHub: [@Mujahidali1232](https://github.com/Mujahidali1232)
+- Portfolio: [Mujahidali1232.vercel.app](https://personal-portfolio-muh3.vercel.app/)
+- LinkedIn: [Mujahidali1232](https://www.linkedin.com/in/mujahid-ali-281699271/)
 
 ---
 

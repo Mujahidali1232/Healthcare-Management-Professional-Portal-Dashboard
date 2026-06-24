@@ -1,0 +1,220 @@
+/* Notifications.css */
+
+.nt-container {
+    padding: 32px;
+    font-family: 'Inter', sans-serif;
+    color: #334155;
+    background-color: #f8fafc;
+    min-height: 100vh;
+}
+
+/* Header Section */
+.nt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.nt-header-left h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #003366;
+    margin: 0 0 4px 0;
+}
+
+.nt-header-left p {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.nt-exit-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: #0f172a;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Banner Card */
+.nt-banner-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.nt-banner-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nt-banner-content h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #003366;
+    margin: 0 0 4px 0;
+}
+
+.nt-banner-content p {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.nt-mark-read-btn {
+    background: white;
+    border: 1px solid #cbd5e1;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #0f172a;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nt-mark-read-btn:hover {
+    background: #f8fafc;
+}
+
+/* Stats Row */
+.nt-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.nt-stat-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.nt-stat-card .val {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.nt-stat-card .label {
+    font-size: 0.9rem;
+    color: #475569;
+    font-weight: 600;
+}
+
+/* Notification Listing */
+.nt-listing {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.nt-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    transition: all 0.2s;
+    align-items: center;
+}
+
+/* States: New vs Read */
+.nt-item.unread {
+    background: #f0f7ff;
+    border: 2px solid #003366;
+}
+
+.nt-item.read {
+    background: white;
+    border: 1px solid #e2e8f0;
+}
+
+.nt-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nt-main {
+    flex: 1;
+}
+
+.nt-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.nt-item-header h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.nt-new-tag {
+    background: #003366;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+.nt-desc {
+    font-size: 0.9rem;
+    color: #475569;
+    margin: 0 0 8px 0;
+    line-height: 1.5;
+}
+
+.nt-time-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+/* Bottom Actions */
+.nt-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.nt-load-more-btn {
+    background: white;
+    border: 1px solid #cbd5e1;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #0f172a;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nt-load-more-btn:hover {
+    background: #f8fafc;
+}

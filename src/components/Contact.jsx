@@ -14,7 +14,7 @@ const Contact = () => {
           <div className="info-items">
             <div className="info-item">
               <h4 className="item-label">Address</h4>
-              <p>1042 Evans Street, St 105,<br />Bethlehem, PA 18015</p>
+              <p>1042 Evans street ,Suite 105,<br />Bethlehem. PA. 18015</p>
             </div>
             
             <div className="info-item">
@@ -48,7 +48,7 @@ const Contact = () => {
               <textarea placeholder="How can we help?" rows="6"></textarea>
             </div>
             
-            <button type="submit" className="send-btn">Send Message</button>
+            <button type="submit" className="contact-submit-btn">Send Message</button>
           </form>
         </div>
       </div>

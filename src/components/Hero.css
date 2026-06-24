@@ -4,6 +4,12 @@
   overflow: hidden;
 }
 
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 60px 0;
+  }
+}
+
 .hero-container {
   display: flex;
   align-items: center;
@@ -109,6 +115,11 @@
   .hero-container {
     flex-direction: column;
     text-align: center;
+    gap: 40px;
+  }
+  
+  .hero-subtitle {
+    margin: 0 auto 40px;
   }
   
   .hero-actions {
@@ -118,9 +129,45 @@
   .hero-visual {
     height: 400px;
     width: 100%;
+    margin-top: 40px;
   }
   
   .hero-title {
     font-size: 40px;
   }
 }
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 32px;
+  }
+  
+  .hero-subtitle {
+    font-size: 16px;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .hero-actions .btn {
+    width: 100%;
+  }
+  
+  .hero-visual {
+    height: 300px;
+  }
+  
+  .logo-box {
+    width: 80px;
+    height: 80px;
+    font-size: 20px;
+  }
+  
+  .floating-card {
+    width: 130px;
+    padding: 12px;
+  }
+}
+

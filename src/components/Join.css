@@ -1,24 +1,36 @@
 .join-page {
-  padding: 100px 0;
+  padding: 80px 0;
   text-align: center;
   background-color: var(--white);
+}
+
+@media (max-width: 768px) {
+  .join-page {
+    padding: 60px 0;
+  }
 }
 
 .join-header {
   margin-bottom: 60px;
 }
 
-.careers-badge {
-  background-color: #EBF8FF;
-  color: #3182CE;
-  margin-bottom: 24px;
+@media (max-width: 768px) {
+  .join-header {
+    margin-bottom: 40px;
+  }
 }
 
 .join-main-title {
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 800;
   color: #003366;
   margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .join-main-title {
+    font-size: 28px;
+  }
 }
 
 .join-subtitle {
@@ -37,11 +49,24 @@
   box-shadow: 0 40px 100px rgba(0, 0, 0, 0.2);
 }
 
+@media (max-width: 768px) {
+  .join-banner {
+    padding: 60px 20px;
+    border-radius: 24px;
+  }
+}
+
 .banner-title {
   font-size: 40px;
   font-weight: 800;
   color: var(--white);
   margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .banner-title {
+    font-size: 32px;
+  }
 }
 
 .banner-text {
@@ -52,10 +77,25 @@
   line-height: 1.6;
 }
 
+@media (max-width: 768px) {
+  .banner-text {
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+}
+
 .join-actions {
   display: flex;
   justify-content: center;
   gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .join-actions {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
 }
 
 .btn-staff {
@@ -67,6 +107,14 @@
   text-decoration: none;
   box-shadow: 0 10px 25px rgba(255, 165, 0, 0.3);
   transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .btn-staff {
+    width: 100%;
+    max-width: 300px;
+  }
 }
 
 .btn-staff:hover {
@@ -83,6 +131,14 @@
   border: 2px solid rgba(255, 255, 255, 0.6);
   text-decoration: none;
   transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .btn-talent {
+    width: 100%;
+    max-width: 300px;
+  }
 }
 
 .btn-talent:hover {
@@ -90,15 +146,3 @@
   border-color: var(--white);
 }
 
-@media (max-width: 600px) {
-  .join-banner {
-    padding: 50px 25px;
-  }
-  .banner-title {
-    font-size: 28px;
-  }
-  .join-actions {
-    flex-direction: column;
-    gap: 15px;
-  }
-}

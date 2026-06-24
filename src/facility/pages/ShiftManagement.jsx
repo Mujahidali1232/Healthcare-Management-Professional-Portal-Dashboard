@@ -1,31 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
+import './ShiftManagement.css';
 import { 
     Calendar, 
     Plus, 
-    Info, 
-    ChevronRight, 
     Eye,
     LogOut,
     CheckCircle2,
-    XCircle,
     Bell,
-    Mail,
-    Edit3,
-    Users
+    Check
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const ShiftManagement = () => {
     const navigate = useNavigate();
-    const [isPostedModalOpen, setIsPostedModalOpen] = React.useState(false);
-    const [isEditModalOpen, setIsEditModalOpen] = React.useState(false);
-    const [isCancelConfirmOpen, setIsCancelConfirmOpen] = React.useState(false);
-    const [isInvitationOpen, setIsInvitationOpen] = React.useState(false);
-    const [successMessage, setSuccessMessage] = React.useState('');
-    const [isSuccessOverlayOpen, setIsSuccessOverlayOpen] = React.useState(false);
+    const [isPostedModalOpen, setIsPostedModalOpen] = useState(false);
+    const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+    const [isCancelConfirmOpen, setIsCancelConfirmOpen] = useState(false);
+    const [successMessage, setSuccessMessage] = useState('');
+    const [isSuccessOverlayOpen, setIsSuccessOverlayOpen] = useState(false);
+    const [modalActionSource, setModalActionSource] = useState(null); // 'cancel' or 'post' or 'edit'
 
     const shiftStatuses = [
-        { id: 1, role: 'RN - Day Shift', date: 'Feb 10, 2026', time: '7AM - 3PM', staff: '1 staff needed', status: 'Open' },
         { id: 2, role: 'RN - Day Shift', date: 'Feb 10, 2026', time: '7AM - 3PM', staff: '1 staff needed', status: 'Cancelled' },
         { id: 3, role: 'RN - Day Shift', date: 'Feb 10, 2026', time: '7AM - 3PM', staff: '1 staff needed', status: 'Filled' },
         { id: 4, role: 'RN - Day Shift', date: 'Feb 10, 2026', time: '7AM - 3PM', staff: '1 staff needed', status: 'Completed' },
@@ -39,154 +34,176 @@ const ShiftManagement = () => {
 
     const handlePostShift = (e) => {
         e.preventDefault();
-        showSuccess('Shift Posted Successfully');
+        showSuccess('Shift Posted\nSuccessfully');
     };
 
-    const handleEditSave = () => {
-        setIsEditModalOpen(false);
-        showSuccess('Shift Successfully Edited');
+    const handleCancelClick = () => {
+        setIsCancelConfirmOpen(true);
     };
 
     const handleCancelConfirm = () => {
         setIsCancelConfirmOpen(false);
         setIsPostedModalOpen(false);
-        showSuccess('Shift Cancelled Successfully');
+        showSuccess('Shift Cancelled\nSuccessfully');
     };
 
-    const handleInviteSend = () => {
-        setIsInvitationOpen(false);
-        showSuccess('Shift Invitation Sent');
+    const handleEditSave = () => {
+        setIsEditModalOpen(false);
+        setIsPostedModalOpen(false);
+        showSuccess('Shift Successfully\nEdited');
     };
 
     return (
-        <div className="shifts-container">
-            <header className="dashboard-header">
-                <div className="header-info">
+        <div className="sm-container">
+            <header className="sm-header">
+                <div className="sm-header-info">
                     <h1>Shift Management</h1>
-                    <p>Shift lifecycle overview</p>
+                    <p>Shift lifecycle overview.</p>
                 </div>
-                <div className="header-actions">
-                    <button className="exit-portal-btn">
+                <div className="sm-header-actions">
+                    <button className="sm-exit-btn">
                         <LogOut size={16} /> Exit Portal
                     </button>
                 </div>
             </header>
 
-            <div className="shifts-main-grid">
-                <div className="shift-posting-column">
-                    <div className="activity-section no-padding-bg">
-                        <div className="section-header">
+            <div className="sm-main-grid">
+                {/* Left Column: Shift Posting */}
+                <div className="sm-posting-column">
+                    <div className="sm-card">
+                        <div className="sm-card-header">
                             <h2>Shift Posting</h2>
+                            <p className="sm-card-desc">Fill out the form below to request healthcare professionals for your facility</p>
                         </div>
-                        <p className="section-desc">Fill out the form below to request healthcare professionals for your facility</p>
                         
-                        <form className="shift-post-form" onSubmit={handlePostShift}>
-                            <div className="form-group">
+                        <form className="sm-post-form" onSubmit={handlePostShift}>
+                            <div className="sm-form-group">
                                 <label>Shift Date *</label>
-                                <div className="date-input-box">
-                                    <Calendar size={18} />
-                                    <span>Tuesday, February 10, 2026</span>
+                                <div className="sm-input-with-icon">
+                                    <Calendar size={18} color="#64748b" />
+                                    <input type="text" defaultValue="Tuesday, February 10, 2026" readOnly />
                                 </div>
                             </div>
 
-                            <div className="form-group">
+                            <div className="sm-form-group">
                                 <label>Department *</label>
-                                <select className="form-select-large">
+                                <select className="sm-select">
                                     <option>Emergency Department</option>
                                     <option>ICU</option>
                                     <option>General Ward</option>
                                 </select>
                             </div>
 
-                            <div className="form-header-row">
+                            <div className="sm-requirements-header">
                                 <label>Shift Requirements *</label>
-                                <button type="button" className="btn-add-shift-inline">
+                                <button type="button" className="sm-add-shift-btn">
                                     <Plus size={16} /> Add Shift
                                 </button>
                             </div>
 
-                            <div className="shift-card-requirement">
-                                <div className="card-top">
+                            <div className="sm-req-block">
+                                <div className="sm-req-top">
                                     <h3>Shift 1</h3>
                                 </div>
-                                <div className="card-grid">
-                                    <div className="card-input-group">
+                                <div className="sm-req-grid">
+                                    <div className="sm-form-group">
                                         <label>Role</label>
-                                        <select className="card-select">
+                                        <select className="sm-select">
                                             <option>Registered Nurse (RN)</option>
                                             <option>LPN</option>
                                             <option>CNA</option>
                                         </select>
                                     </div>
-                                    <div className="card-input-group">
+                                    <div className="sm-form-group">
                                         <label>Shift Type</label>
-                                        <select className="card-select">
+                                        <select className="sm-select">
                                             <option>Day Shift (7AM - 3PM)</option>
                                             <option>Evening Shift (3PM - 11PM)</option>
                                             <option>Night Shift (11PM - 7AM)</option>
                                         </select>
                                     </div>
-                                    <div className="card-input-group">
+                                    <div className="sm-form-group">
                                         <label>Number of Staff Needed</label>
-                                        <input type="number" className="card-input" defaultValue="1" />
+                                        <input type="number" className="sm-input" defaultValue="1" />
                                     </div>
-                                    <div className="card-input-group">
+                                    <div className="sm-form-group">
                                         <label>Priority Level</label>
-                                        <select className="card-select">
+                                        <select className="sm-select">
                                             <option>Normal</option>
                                             <option>High</option>
                                             <option>Urgent</option>
                                         </select>
                                     </div>
-                                    <div className="card-input-group full-width">
-                                        <label>$ Hourly Rate (Payout) *</label>
-                                        <div className="currency-box">
-                                            <span className="cur-sym">$</span>
-                                            <input type="text" className="cur-input" defaultValue="40" />
-                                            <span className="cur-unit">/hour</span>
+                                    <div className="sm-form-group sm-full-width">
+                                        <label><span className="sm-orange-text">$</span> Hourly Rate (Payout) *</label>
+                                        <div className="sm-currency-input-wrapper">
+                                            <span className="sm-currency-symbol">$</span>
+                                            <input type="text" className="sm-currency-input" defaultValue="40" />
+                                            <span className="sm-currency-unit">/hour</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="form-group">
+                            <div className="sm-form-group sm-special-note">
                                 <label>Special Note</label>
-                                <textarea className="form-textarea-classic" placeholder="Any additional information or special circumstances..."></textarea>
+                                <textarea className="sm-textarea" placeholder="Any additional information or special circumstances..."></textarea>
                             </div>
 
-                            <div className="form-footer-actions">
-                                <button type="submit" className="btn-submit-post">Post Shift</button>
-                                <button type="button" className="btn-save-draft">Save as Draft</button>
+                            <div className="sm-form-actions">
+                                <button type="submit" className="sm-btn-post">Post Shift</button>
+                                <button type="button" className="sm-btn-draft">Save as Draft</button>
                             </div>
                         </form>
                     </div>
                 </div>
 
-                <div className="shift-status-column">
-                    <div className="activity-section no-padding-bg">
-                        <div className="section-header">
+                {/* Right Column: Shift Status */}
+                <div className="sm-status-column">
+                    <div className="sm-card">
+                        <div className="sm-status-header">
                             <h2>Shift Status</h2>
-                            <button className="view-all-link" onClick={() => navigate('/facility/shifts-status')}>View All Status</button>
+                            <button className="sm-view-all-btn" onClick={() => navigate('/facility/shifts-status')}>
+                                <Eye size={14} /> View All Status
+                            </button>
                         </div>
-                        <p className="recent-label">Recent</p>
+                        <p className="sm-recent-label">Recent</p>
 
-                        <div className="status-cards-stack">
+                        <div className="sm-status-list">
+                            <div className="sm-status-item">
+                                <div className="sm-item-top">
+                                    <span className="sm-item-role">RN - Day Shift</span>
+                                    <div className="sm-badge open">Open</div>
+                                </div>
+                                <div className="sm-item-details">
+                                    <p>Feb 10, 2026</p>
+                                    <p>7AM - 3PM</p>
+                                </div>
+                                <div className="sm-item-bottom">
+                                    <span className="sm-item-staff">• 1 staff needed</span>
+                                    <button className="sm-item-view-btn" onClick={() => setIsPostedModalOpen(true)}>
+                                        <Eye size={14} /> View
+                                    </button>
+                                </div>
+                            </div>
                             {shiftStatuses.map(item => (
-                                <div key={item.id} className="mini-status-card">
-                                    <div className="mini-content">
-                                        <div className="left-info">
-                                            <h4>{item.role}</h4>
-                                            <span>{item.date}</span>
-                                            <span>{item.time}</span>
-                                            <p className="needed">• {item.staff}</p>
-                                        </div>
-                                        <div className={`mini-badge ${item.status.toLowerCase()}`}>
+                                <div key={item.id} className="sm-status-item">
+                                    <div className="sm-item-top">
+                                        <span className="sm-item-role">{item.role}</span>
+                                        <div className={`sm-badge ${item.status.toLowerCase()}`}>
                                             {item.status}
                                         </div>
                                     </div>
-                                    <button className="mini-view-btn" onClick={() => setIsPostedModalOpen(true)}>
-                                        <Eye size={14} /> View
-                                    </button>
+                                    <div className="sm-item-details">
+                                        <p>{item.date}</p>
+                                        <p>{item.time}</p>
+                                    </div>
+                                    <div className="sm-item-bottom">
+                                        <span className="sm-item-staff">• {item.staff}</span>
+                                        <button className="sm-item-view-btn" onClick={() => setIsPostedModalOpen(true)}>
+                                            <Eye size={14} /> View
+                                        </button>
+                                    </div>
                                 </div>
                             ))}
                         </div>
@@ -196,54 +213,54 @@ const ShiftManagement = () => {
 
             {/* Modals */}
             {isPostedModalOpen && (
-                <div className="modal-overlay">
-                    <div className="posted-shift-modal">
-                        <button className="modal-close-btn" onClick={() => setIsPostedModalOpen(false)}>Close</button>
-                        <div className="modal-header-main">
+                <div className="sm-overlay">
+                    <div className="sm-modal sm-posted-modal">
+                        <div className="sm-modal-post-header">
                             <h2>Posted Shift</h2>
+                            <button className="sm-modal-close-border" onClick={() => setIsPostedModalOpen(false)}>Close</button>
                         </div>
                         
-                        <div className="modal-content-grid">
-                            <div className="info-block">
-                                <label>Shift Status</label>
-                                <div className="status-row">
-                                    <span className="status-text">Shift Type: Day Shift</span>
-                                    <span className="status-tag open">Open</span>
-                                </div>
+                        <div className="sm-posted-status-row">
+                            <div>
+                                <h3>Shift Status</h3>
+                                <p>Shift Type: Day Shift</p>
                             </div>
+                            <div className="sm-badge open">Open</div>
+                        </div>
 
-                            <div className="info-row">
-                                <div className="info-col">
-                                    <label>Facility</label>
-                                    <span>St. Mary’s Hospital</span>
-                                </div>
-                                <div className="info-col">
-                                    <label>Department</label>
-                                    <span className="faded">Emergency</span>
-                                </div>
+                        <div className="sm-posted-facility-row">
+                            <div>
+                                <h3>Facility</h3>
+                                <p>St. Mary's Hospital</p>
                             </div>
-
-                            <div className="blue-date-box">
-                                <label>Shift Date & Time</label>
-                                <div className="date-flex">
-                                    <Calendar size={18} />
-                                    <span>Feb 10, 2026</span>
-                                </div>
-                                <p>Day Shift: 7:00 AM - 3:00 PM</p>
+                            <div>
+                                <h3>Department</h3>
+                                <p>Emergency</p>
                             </div>
+                        </div>
 
-                            <div className="info-block">
-                                <label>Special Note</label>
-                                <p className="note-text">Please bring your certificates to the facility, when you reach.</p>
+                        <div className="sm-posted-datetime-box">
+                            <span className="sm-box-label">Shift Date & Time</span>
+                            <div className="sm-box-content">
+                                <Calendar size={18} color="#003366" />
+                                <span className="sm-box-date">Feb 10, 2026</span>
                             </div>
+                            <p className="sm-box-time">Day Shift: 7:00 AM - 3:00 PM</p>
+                        </div>
 
-                            <button className="btn-orange-full" onClick={() => navigate('/facility/applicants')}>
-                                <Users size={18} /> View Applicants
+                        <div className="sm-posted-note">
+                            <span className="sm-note-label">Special Note</span>
+                            <p>Please bring your certificates to the facility, when you reach.</p>
+                        </div>
+
+                        <div className="sm-posted-actions-container">
+                            <button className="sm-btn-applicants" onClick={(e) => { e.preventDefault(); navigate('/facility/applicants'); }}>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                <span>View Applicants</span>
                             </button>
-
-                            <div className="modal-footer-split">
-                                <button className="btn-outline-red" onClick={() => setIsCancelConfirmOpen(true)}>Cancel Shift</button>
-                                <button className="btn-dark-blue" onClick={() => setIsEditModalOpen(true)}>Edit Shift</button>
+                            <div className="sm-posted-actions-split">
+                                <button className="sm-btn-cancel-shift" onClick={handleCancelClick}>Cancel Shift</button>
+                                <button className="sm-btn-edit-shift" onClick={() => setIsEditModalOpen(true)}>Edit Shift</button>
                             </div>
                         </div>
                     </div>
@@ -251,107 +268,126 @@ const ShiftManagement = () => {
             )}
 
             {isEditModalOpen && (
-                <div className="modal-overlay">
-                    <div className="edit-shift-modal">
-                        <div className="edit-modal-header">
+                <div className="sm-overlay">
+                    <div className="sm-modal sm-edit-modal">
+                        <div className="sm-edit-modal-header">
                             <h2>Edit Shift</h2>
                             <p>Change Shift details</p>
                         </div>
                         
-                        <div className="edit-form-body">
-                            <div className="inv-form-group">
+                        <div className="sm-edit-modal-content">
+                            <div className="sm-form-group">
                                 <label>Shift Date *</label>
-                                <div className="inv-input-box">
-                                    <Calendar size={18} />
-                                    <span>Tuesday, February 10, 2026</span>
+                                <div className="sm-input-with-icon">
+                                    <Calendar size={18} color="#64748b" />
+                                    <input type="text" defaultValue="Tuesday, February 10, 2026" />
                                 </div>
                             </div>
-                            <div className="inv-form-group">
+                            <div className="sm-form-group">
                                 <label>Department *</label>
-                                <select className="inv-select">
+                                <select className="sm-select">
                                     <option>Emergency Department</option>
+                                    <option>ICU</option>
                                 </select>
                             </div>
-                            <div className="inv-form-group">
+                            <div className="sm-form-group">
                                 <label>Status</label>
-                                <select className="inv-select">
+                                <select className="sm-select">
                                     <option>Open</option>
+                                    <option>Closed</option>
                                 </select>
                             </div>
-                            
-                            <label className="section-title">Shift Requirements *</label>
-                            <div className="inv-requirement-card">
-                                <h3>Shift 1</h3>
-                                <div className="inv-grid">
-                                    <div className="inv-field">
+
+                            <div className="sm-requirements-header-edit">
+                                <label>Shift Requirements *</label>
+                            </div>
+
+                            <div className="sm-req-block">
+                                <div className="sm-req-top">
+                                    <h3>Shift 1</h3>
+                                </div>
+                                <div className="sm-req-grid">
+                                    <div className="sm-form-group">
                                         <label>Role</label>
-                                        <select className="inv-field-select"><option>Registered Nurse (RN)</option></select>
+                                        <select className="sm-select"><option>Registered Nurse (RN)</option></select>
                                     </div>
-                                    <div className="inv-field">
+                                    <div className="sm-form-group">
                                         <label>Shift Type</label>
-                                        <select className="inv-field-select"><option>Day Shift (7AM - 3PM)</option></select>
+                                        <select className="sm-select"><option>Day Shift (7AM - 3PM)</option></select>
                                     </div>
-                                    <div className="inv-field">
+                                    <div className="sm-form-group">
                                         <label>Facility</label>
-                                        <input className="inv-field-input" defaultValue="St. Mary's Hospital" />
+                                        <input type="text" className="sm-input" defaultValue="St. Mary's Hospital" />
                                     </div>
-                                    <div className="inv-field">
+                                    <div className="sm-form-group">
                                         <label>Priority Level</label>
-                                        <select className="inv-field-select"><option>Normal</option></select>
+                                        <select className="sm-select"><option>Normal</option></select>
                                     </div>
-                                    <div className="inv-field">
+                                    <div className="sm-form-group">
                                         <label>Number of Staff Needed</label>
-                                        <input className="inv-field-input" defaultValue="1" />
+                                        <input type="number" className="sm-input" defaultValue="1" />
                                     </div>
-                                    <div className="inv-field">
-                                        <label>$ Hourly Rate (Payout) *</label>
-                                        <div className="inv-currency-box">
-                                            <span>$ 40</span>
-                                            <span className="unit">/hour</span>
+                                    <div className="sm-form-group sm-full-width">
+                                        <label><span className="sm-orange-text">$</span> Hourly Rate (Payout) *</label>
+                                        <div className="sm-currency-input-wrapper">
+                                            <span className="sm-currency-symbol">$</span>
+                                            <input type="text" className="sm-currency-input" defaultValue="40" />
+                                            <span className="sm-currency-unit">/hour</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="inv-form-group">
+                            <div className="sm-form-group">
                                 <label>Special Note</label>
-                                <textarea className="inv-textarea" placeholder="Any additional information or special circumstances..."></textarea>
+                                <textarea className="sm-textarea" placeholder="Any additional information or special circumstances..."></textarea>
                             </div>
+                        </div>
 
-                            <div className="inv-footer">
-                                <button className="btn-inv-cancel" onClick={() => setIsEditModalOpen(false)}>Cancel</button>
-                                <button className="btn-inv-send" onClick={handleEditSave}>Save</button>
-                            </div>
+                        <div className="sm-edit-actions">
+                            <button className="sm-btn-edit-cancel" onClick={() => setIsEditModalOpen(false)}>Cancel</button>
+                            <button className="sm-btn-edit-save" onClick={handleEditSave}>Save</button>
                         </div>
                     </div>
                 </div>
             )}
 
             {isCancelConfirmOpen && (
-                <div className="modal-overlay">
-                    <div className="notification-modal-card">
-                        <div className="notif-header">
-                            <Bell size={48} color="#f59e0b" fill="#fef3c7" />
-                            <h2>Notification</h2>
+                <div className="sm-overlay">
+                    <div className="sm-cancel-confirm-modal">
+                        <div className="sm-bell-icon">
+                            <Bell size={32} color="white" fill="white" />
                         </div>
-                        <p>Are You Sure You Want To Cancel This Shift?</p>
-                        <div className="notif-btns">
-                            <button className="btn-confirm-notif" onClick={handleCancelConfirm}>Confirm</button>
-                            <button className="btn-close-notif" onClick={() => setIsCancelConfirmOpen(false)}>Close</button>
+                        <h2 className="sm-cancel-title">Notification</h2>
+                        <p className="sm-cancel-desc">Are You Sure You Want<br/>To Cancel This Shift?</p>
+                        
+                        <div className="sm-cancel-actions">
+                            <button className="sm-btn-confirm" onClick={handleCancelConfirm}>Confirm</button>
+                            <button className="sm-btn-close" onClick={() => setIsCancelConfirmOpen(false)}>Close</button>
                         </div>
                     </div>
                 </div>
             )}
 
             {isSuccessOverlayOpen && (
-                <div className="success-overlay-fixed">
-                    <div className="success-card-v2">
-                        <div className="success-check-animated">
-                            <div className="check-ring">
-                                <CheckCircle2 size={64} color="#003366" />
+                <div className="sm-overlay">
+                    <div className="sm-success-modal">
+                        <div className="sm-check-wrapper">
+                            <div className="sm-confetti">
+                                <div className="sm-particle sm-p1"></div>
+                                <div className="sm-particle sm-p2"></div>
+                                <div className="sm-particle sm-p3"></div>
+                                <div className="sm-particle sm-p4"></div>
+                                <div className="sm-particle sm-p5"></div>
+                                <div className="sm-particle sm-p6"></div>
+                                <div className="sm-particle sm-p7"></div>
+                                <div className="sm-particle sm-p8"></div>
+                            </div>
+                            <div className="sm-check-circle">
+                                <Check size={36} strokeWidth={4} color="white" />
                             </div>
                         </div>
-                        <h3>{successMessage}</h3>
+                        <h2 className="sm-success-message">{successMessage.split('\\n').map((line, i) => <React.Fragment key={i}>{line}<br/></React.Fragment>)}</h2>
                     </div>
                 </div>
             )}

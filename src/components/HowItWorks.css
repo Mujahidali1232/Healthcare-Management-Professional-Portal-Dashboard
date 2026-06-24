@@ -72,8 +72,13 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-.blue-bg { background-color: #0056B3; }
-.orange-bg { background-color: #FFA500; }
+.blue-bg {
+  background-color: #0056B3;
+}
+
+.orange-bg {
+  background-color: #FFA500;
+}
 
 .step-connector {
   position: absolute;

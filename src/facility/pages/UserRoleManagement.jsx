@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
     Search, 
     Filter, 
@@ -12,13 +12,16 @@ import {
     XCircle,
     CheckCircle2,
     Clock,
-    ArrowLeft
+    ArrowLeft,
+    X,
+    ChevronDown
 } from 'lucide-react';
+import './UserRoleManagement.css';
 
 const UserRoleManagement = () => {
-    const [isEditModalOpen, setIsEditModalOpen] = React.useState(false);
-    const [isSuccessOpen, setIsSuccessOpen] = React.useState(false);
-    const [selectedUser, setSelectedUser] = React.useState(null);
+    const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+    const [isSuccessOpen, setIsSuccessOpen] = useState(false);
+    const [selectedUser, setSelectedUser] = useState(null);
 
     const roles = [
         { id: 1, name: 'Sarah Johnson', email: 'sarah.johnson@example.com', facility: 'St. Mary\'s Hospital', dept: 'RN', role: 'Admin', joined: 'March 12, 2025', status: 'Active', auth: 'Approved' },
@@ -42,215 +45,205 @@ const UserRoleManagement = () => {
     };
 
     return (
-        <div className="role-management-page">
-            <header className="dashboard-header">
-                <div className="header-info">
-                    <h1>User Role Management</h1>
-                    <p>Manage your facility operations</p>
-                </div>
-                <div className="header-actions">
-                    <button className="go-back-btn"><ArrowLeft size={16} /> Go Back</button>
-                </div>
-            </header>
-
-            <div className="role-management-content">
-                <div className="role-banner-box">
-                    <div className="banner-text">
-                        <h2>Manage Facility Roles</h2>
-                        <p>Manage and handle requests made by professionals</p>
-                    </div>
-
-                    <div className="role-filter-row">
-                        <div className="search-box-large">
-                            <Search size={20} />
-                            <input type="text" placeholder="Search by facility name, role, or specialization..." />
-                        </div>
-                        <button className="btn-filter-large">
-                            <Filter size={20} /> Filter
-                        </button>
-                    </div>
-                </div>
-
-                <div className="role-table-container">
-                    <h3>User Role Management</h3>
-                    <div className="table-responsive">
-                        <table className="role-table">
-                            <thead>
-                                <tr>
-                                    <th>Status</th>
-                                    <th>Staff Name</th>
-                                    <th>Facility</th>
-                                    <th>Department</th>
-                                    <th>Role</th>
-                                    <th>Joined</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {roles.map(role => (
-                                    <tr key={role.id} className={role.highlight ? 'row-highlight' : ''}>
-                                        <td>
-                                            <span className={`status-pill-small ${role.status.toLowerCase()}`}>
-                                                {role.status}
-                                            </span>
-                                        </td>
-                                        <td><strong>{role.name}</strong></td>
-                                        <td>{role.facility}</td>
-                                        <td><span className="dept-tag">{role.dept}</span></td>
-                                        <td>{role.role}</td>
-                                        <td>
-                                            <div className="joined-cell">
-                                                <span>{role.joined.split(',')[0]}</span>
-                                                <small>{role.joined.split(',')[1]}</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span className={`auth-badge ${role.auth.toLowerCase()}`}>
-                                                {role.auth === 'Approved' && <CheckCircle2 size={14} />}
-                                                {role.auth === 'Pending' && <Clock size={14} />}
-                                                {role.auth === 'Rejected' && <XCircle size={14} />}
-                                                {role.auth}
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <div className="action-btns-cell">
-                                                {role.auth === 'Approved' ? (
-                                                    <>
-                                                        <button className="btn-table-action edit" onClick={() => handleEditClick(role)}><Edit3 size={16} /></button>
-                                                        <button className="btn-table-action delete"><Trash2 size={16} /></button>
-                                                    </>
-                                                ) : role.auth === 'Pending' ? (
-                                                    <>
-                                                        <button className="btn-table-action view"><Eye size={16} /></button>
-                                                        <button className="btn-table-action reject"><XCircle size={16} /></button>
-                                                    </>
-                                                ) : (
-                                                    <button className="btn-table-action view"><Eye size={16} /></button>
-                                                )}
-                                            </div>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div className="table-footer-pagination">
-                        <div className="rows-per-page">
-                            <span>Rows per page</span>
-                            <div className="select-box-mini">
-                                10 <ChevronRight size={14} style={{ transform: 'rotate(90deg)' }} />
-                            </div>
-                            <span className="total-count">of 140 rows</span>
-                        </div>
-                        <div className="pagination">
-                            <button className="page-btn"><ChevronsLeft size={18} /></button>
-                            <button className="page-btn"><ChevronLeft size={18} /></button>
-                            <button className="page-btn active">1</button>
-                            <button className="page-btn">2</button>
-                            <button className="page-btn">3</button>
-                            <span className="page-dots">...</span>
-                            <button className="page-btn">10</button>
-                            <button className="page-btn"><ChevronRight size={18} /></button>
-                            <button className="page-btn"><ChevronsRight size={18} /></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {isEditModalOpen && (
-                <div className="modal-overlay">
-                    <div className="edit-role-modal">
-                        <button className="modal-close" onClick={() => setIsEditModalOpen(false)}><XCircle size={24} /></button>
-                        
-                        <div className="modal-header">
-                            <h2>Edit User Role & Permissions</h2>
-                            <p>Modify role and permissions for {selectedUser?.name}</p>
-                        </div>
-
-                        <div className="user-short-info">
-                            <div className="info-item">
-                                <label>Name</label>
-                                <span>{selectedUser?.name}</span>
-                            </div>
-                            <div className="info-item">
-                                <label>Email</label>
-                                <span>{selectedUser?.email}</span>
-                            </div>
-                        </div>
-
-                        <div className="role-selection-section">
-                            <label className="section-label">Select Role</label>
-                            <div className="role-cards-grid">
-                                <div className={`role-card ${selectedUser?.role === 'Admin' ? 'active' : ''}`}>
-                                    <span className="role-tag admin">Admin</span>
-                                </div>
-                                <div className={`role-card ${selectedUser?.role === 'User' ? 'active' : ''}`}>
-                                    <span className="role-tag user">User</span>
-                                </div>
-                                <div className={`role-card ${selectedUser?.role === 'Guest' ? 'active' : ''}`}>
-                                    <span className="role-tag guest">Guest</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="role-desc-box">
-                            <strong>Role Description:</strong>
-                            <p>Full administrative access, can manage all facility operations and user roles.</p>
-                        </div>
-
-                        <div className="permissions-section">
-                            <label className="section-label">Permissions</label>
-                            <div className="permissions-list">
-                                {[
-                                    { id: 'p1', label: 'Request Staff', desc: 'Submit staff requests', checked: true },
-                                    { id: 'p2', label: 'View Professionals', desc: 'View assigned professionals', checked: true },
-                                    { id: 'p3', label: 'Manage Timesheets', desc: 'Handle timesheet operations', checked: true },
-                                    { id: 'p4', label: 'Approve Timesheets', desc: 'Approve submitted timesheets', checked: false },
-                                    { id: 'p5', label: 'View Invoices', desc: 'Access invoice information', checked: true },
-                                    { id: 'p6', label: 'Messaging', desc: 'Send and receive messages', checked: false },
-                                    { id: 'p7', label: 'Facility Profile', desc: 'Edit facility details', checked: false },
-                                ].map(p => (
-                                    <div key={p.id} className="perm-item">
-                                        <input type="checkbox" id={p.id} checked={p.checked} readOnly />
-                                        <label htmlFor={p.id}>
-                                            <span className="p-name">{p.label}</span>
-                                            <span className="p-desc">{p.desc}</span>
-                                        </label>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="acc-status-section">
-                            <label className="section-label">Account Status</label>
-                            <div className="status-toggle-btns">
-                                <button className={`status-btn active-btn ${selectedUser?.status === 'Active' ? 'active' : ''}`}>Active</button>
-                                <button className={`status-btn inactive-btn ${selectedUser?.status === 'Inactive' ? 'active' : ''}`}>Inactive</button>
-                            </div>
-                        </div>
-
-                        <div className="modal-footer-btns">
-                            <button className="btn-cancel" onClick={() => setIsEditModalOpen(false)}>Cancel</button>
-                            <button className="btn-save-role" onClick={handleSaveRole}>Save Changes</button>
-                        </div>
-                    </div>
-                </div>
-            )}
-
+        <div className="urm-container">
             {isSuccessOpen && (
-                <div className="success-overlay-fixed">
-                    <div className="success-card">
-                        <div className="success-icon-animated">
-                            <div className="check-outer">
-                                <CheckCircle2 size={48} color="#003366" />
-                            </div>
+                <div className="urm-modal-overlay">
+                    <div className="urm-success-card">
+                        <div className="urm-check-outer">
+                            <CheckCircle2 size={48} color="#003366" />
                         </div>
                         <h3>User Role Successfully Updated</h3>
                     </div>
                 </div>
             )}
+
+            {isEditModalOpen && (
+                <div className="urm-modal-overlay">
+                    <div className="urm-edit-modal">
+                        <button className="urm-close-btn" onClick={() => setIsEditModalOpen(false)}>
+                            <X size={24} />
+                        </button>
+                        
+                        <div className="urm-edit-header">
+                            <h2>Edit User Role & Permissions</h2>
+                            <p>Modify role and permissions for {selectedUser?.name}</p>
+                        </div>
+
+                        <div className="urm-user-info-banner">
+                            <div className="urm-info-item">
+                                <label>Name</label>
+                                <span>{selectedUser?.name}</span>
+                            </div>
+                            <div className="urm-info-item">
+                                <label>Email</label>
+                                <span>{selectedUser?.email}</span>
+                            </div>
+                        </div>
+
+                        <label className="urm-section-label">Select Role</label>
+                        <div className="urm-role-grid">
+                            <div className={`urm-role-card admin ${selectedUser?.role === 'Admin' ? 'active' : ''}`}>Admin</div>
+                            <div className={`urm-role-card user ${selectedUser?.role === 'User' ? 'active' : ''}`}>User</div>
+                            <div className={`urm-role-card guest ${selectedUser?.role === 'Guest' ? 'active' : ''}`}>Guest</div>
+                        </div>
+
+                        <div className="urm-role-description">
+                            <strong>Role Description:</strong>
+                            <p>Support-only access, can manage tickets and basic operations</p>
+                        </div>
+
+                        <label className="urm-section-label">Permissions</label>
+                        <div className="urm-perms-list">
+                            {[
+                                { label: 'Request Staff', desc: 'Submit staff requests', checked: true },
+                                { label: 'View Professionals', desc: 'View assigned professionals', checked: true },
+                                { label: 'Manage Timesheets', desc: 'Handle timesheet operations', checked: true },
+                                { label: 'Approve Timesheets', desc: 'Approve submitted timesheets', checked: false },
+                                { label: 'View Invoices', desc: 'Access invoice information', checked: true },
+                                { label: 'Messaging', desc: 'Send and receive messages', checked: false },
+                                { label: 'Facility Profile', desc: 'Edit facility details', checked: false },
+                            ].map((p, i) => (
+                                <div key={i} className="urm-perm-item">
+                                    <input type="checkbox" defaultChecked={p.checked} id={`perm-${i}`} />
+                                    <div className="urm-perm-info">
+                                        <h4>{p.label}</h4>
+                                        <p>{p.desc}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <label className="urm-section-label">Account Status</label>
+                        <div className="urm-status-selection">
+                            <button className={`urm-status-opt active ${selectedUser?.status === 'Active' ? 'active' : ''}`}>Active</button>
+                            <button className={`urm-status-opt inactive ${selectedUser?.status === 'Inactive' ? 'active' : ''}`}>Inactive</button>
+                        </div>
+
+                        <div className="urm-modal-footer">
+                            <button className="urm-btn-cancel" onClick={() => setIsEditModalOpen(false)}>Cancel</button>
+                            <button className="urm-btn-save" onClick={handleSaveRole}>Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            <header className="urm-header">
+                <div className="urm-header-left">
+                    <h1>User Role Management</h1>
+                    <p>Manage your facility operations</p>
+                </div>
+                <button className="urm-go-back-btn" onClick={() => window.history.back()}>
+                    <ArrowLeft size={16} /> Go Back
+                </button>
+            </header>
+
+            <div className="urm-banner-card">
+                <div className="urm-banner-content">
+                    <h2>Manage Facility Roles</h2>
+                    <p>Manage and handle requests made by professionals</p>
+                </div>
+
+                <div className="urm-filter-row">
+                    <div className="urm-search-box">
+                        <Search size={20} color="#94a3b8" />
+                        <input type="text" placeholder="Search by facility name, role, or specialization..." />
+                    </div>
+                    <button className="urm-filter-btn">
+                        <Filter size={18} /> Filter
+                    </button>
+                </div>
+            </div>
+
+            <div className="urm-table-card">
+                <h3>User Role Management</h3>
+                <table className="urm-table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Staff Name</th>
+                            <th>Facility</th>
+                            <th>Department</th>
+                            <th>Role</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {roles.map(user => (
+                            <tr key={user.id} className={user.highlight ? 'highlight' : ''}>
+                                <td>
+                                    <span className={`urm-status-pill urm-${user.status.toLowerCase()}`}>
+                                        {user.status}
+                                    </span>
+                                </td>
+                                <td><strong>{user.name}</strong></td>
+                                <td>{user.facility}</td>
+                                <td><span className="urm-dept">{user.dept}</span></td>
+                                <td>{user.role}</td>
+                                <td>
+                                    <div className="urm-joined">
+                                        <span>{user.joined.split(',')[0]}</span>
+                                        <small>{user.joined.split(',')[1]}</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div className={`urm-auth-pill urm-${user.auth === 'Approved' ? 'approved' : user.auth === 'Pending' ? 'pnd' : 'rejected'}`}>
+                                        {user.auth === 'Approved' && <CheckCircle2 size={14} />}
+                                        {user.auth === 'Pending' && <Clock size={14} />}
+                                        {user.auth === 'Rejected' && <XCircle size={14} />}
+                                        {user.auth}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div className="urm-table-actions">
+                                        {user.auth === 'Approved' ? (
+                                            <>
+                                                <button className="urm-action-btn" onClick={() => handleEditClick(user)}>
+                                                    <Edit3 size={16} />
+                                                </button>
+                                                <button className="urm-action-btn delete">
+                                                    <Trash2 size={16} />
+                                                </button>
+                                            </>
+                                        ) : (
+                                            <button className="urm-action-btn" onClick={() => handleEditClick(user)}>
+                                                <Eye size={16} />
+                                            </button>
+                                        )}
+                                        {user.auth === 'Pending' && user.highlight && (
+                                            <button className="urm-action-btn delete">
+                                                <XCircle size={16} />
+                                            </button>
+                                        )}
+                                    </div>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+
+                <div className="urm-pagination-footer">
+                    <div className="urm-rows-per-page">
+                        <span>Rows per page</span>
+                        <div className="urm-rows-select">
+                            10 <ChevronDown size={14} />
+                        </div>
+                        <span>of 140 rows</span>
+                    </div>
+                    <div className="urm-pagination-controls">
+                        <button className="urm-page-btn"><ChevronsLeft size={16} /></button>
+                        <button className="urm-page-btn"><ChevronLeft size={16} /></button>
+                        <button className="urm-page-btn active">1</button>
+                        <button className="urm-page-btn">2</button>
+                        <button className="urm-page-btn">3</button>
+                        <span className="urm-page-btn" style={{ border: 'none' }}>...</span>
+                        <button className="urm-page-btn">10</button>
+                        <button className="urm-page-btn"><ChevronRight size={16} /></button>
+                        <button className="urm-page-btn"><ChevronsRight size={16} /></button>
+                    </div>
+                </div>
+            </div>
         </div>
     );
 };

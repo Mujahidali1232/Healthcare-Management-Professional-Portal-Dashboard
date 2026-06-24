@@ -1,0 +1,218 @@
+/* Sidebar.css */
+
+.facility-sidebar {
+    width: 280px;
+    background: white;
+    border-right: 1px solid #eef2f6;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    font-family: 'Inter', sans-serif;
+    padding-bottom: 32px;
+}
+
+.sidebar-header {
+    padding: 32px 24px;
+}
+
+.facility-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    background-color: #003366;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 51, 102, 0.15);
+}
+
+.brand-text h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #003366;
+    margin: 0;
+}
+
+.brand-text span {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: 600;
+    display: block;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 12px 16px;
+    overflow-y: auto;
+}
+
+.menu-group {
+    margin-bottom: 4px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: 14px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background: #f8fafc;
+    color: #003366;
+}
+
+/* Styles for single active item */
+.menu-item.active {
+    background: #003366;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 51, 102, 0.2);
+}
+
+/* Styles for an active/expanded parent container that holds submenus */
+.menu-item.active-parent {
+    color: #003366;
+    background: transparent;
+}
+
+.item-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.item-icon {
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+
+.menu-item.active .item-icon {
+    color: white;
+}
+
+.menu-item.active-parent .item-icon {
+    color: #003366;
+}
+
+.submenu-arrow {
+    transition: transform 0.3s;
+    color: #94a3b8;
+}
+
+.menu-item.active .submenu-arrow {
+    color: white;
+}
+
+.menu-item.active-parent .submenu-arrow {
+    color: #003366;
+}
+
+.submenu-arrow.rotated {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    padding: 4px 16px 8px 36px;
+}
+
+.submenu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #475569; 
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 12px;
+    transition: all 0.2s;
+    margin-top: 4px;
+}
+
+.submenu-item:hover {
+    background: #f1f5f9;
+}
+
+.submenu-item.active-sub {
+    background: #003366;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 51, 102, 0.2);
+}
+
+.sub-icon {
+    display: flex;
+    align-items: center;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.back-portals-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.back-portals-btn:hover {
+    background: #f8fafc;
+}
+
+.back-portals-btn span {
+    display: flex;
+}
+
+.logout-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #ef4444; 
+    cursor: pointer;
+    width: 100%;
+}
+
+.logout-link:hover {
+    opacity: 0.8;
+}

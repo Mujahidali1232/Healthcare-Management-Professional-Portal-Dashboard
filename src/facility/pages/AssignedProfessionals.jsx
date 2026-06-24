@@ -1,63 +1,68 @@
 import React, { useState } from 'react';
+import './AssignedProfessionals.css';
 import { 
     Search, 
     Filter, 
     LogOut, 
     Mail, 
     UserPlus, 
-    ExternalLink,
+    User,
     Star,
+    MapPin,
     X,
+    Award,
     Calendar,
     CheckCircle2,
-    Users,
-    MapPin,
-    Award
+    Check,
+    XCircle
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const AssignedProfessionals = () => {
     const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState('All');
-    const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
     const [isInvitationOpen, setIsInvitationOpen] = useState(false);
+    const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
+    const [selectedProfessional, setSelectedProfessional] = useState(null);
+    const [successMessage, setSuccessMessage] = useState('');
     const [isSuccessOverlayOpen, setIsSuccessOverlayOpen] = useState(false);
-    const [selectedPro, setSelectedPro] = useState(null);
-
+    
     const professionals = [
         {
             id: 1,
             initials: 'S',
-            color: '#003366',
+            color: '#3b82f6',
             name: 'Sarah Johnson',
             role: 'Registered Nurse',
             location: 'Los Angeles, CA',
             specialization: 'Emergency Care',
-            rating: '4.9 / 5.0',
+            rating: '4.9',
             certs: ['RN', 'ACLS', 'BLS', 'PALS'],
             nextShift: 'Feb 10, 2026 - Day Shift (7:00 AM - 3:00 PM)',
-            completed: 3,
+            completed: 127,
             status: 'active',
-            reliability: 98,
-            satisfaction: 96,
-            level: 'Expert'
+            reliability: '98%',
+            satisfaction: '96%',
+            skillLevel: 'Expert',
+            skillPct: '100%'
         },
         {
             id: 2,
             initials: 'M',
-            color: '#3b82f6',
+            color: '#003366',
             name: 'Amanda David',
             role: 'Licensed Practical Nurse',
             location: 'Los Angeles, CA',
             specialization: 'Medical-Surgical',
-            rating: '4.8 / 5.0',
+            rating: '4.8',
             certs: ['LPN', 'BLS', 'IV Therapy'],
             nextShift: 'Feb 9, 2026 - Night Shift (11:00 PM - 7:00 AM)',
             completed: 94,
             status: 'active',
-            reliability: 95,
-            satisfaction: 92,
-            level: 'Advanced'
+            reliability: '95%',
+            satisfaction: '98%',
+            skillLevel: 'Expert',
+            skillPct: '100%'
         },
         {
             id: 3,
@@ -67,138 +72,147 @@ const AssignedProfessionals = () => {
             role: 'Certified Nursing Assistant',
             location: 'Los Angeles, CA',
             specialization: 'Geriatric Care',
-            rating: '4.7 / 5.0',
+            rating: '4.7',
             certs: ['CNA', 'BLS', 'Dementia Care'],
             nextShift: 'Feb 10, 2026 - Day Shift (7:00 AM - 3:00 PM)',
             completed: 156,
-            status: 'working',
-            reliability: 99,
-            satisfaction: 98,
-            level: 'Expert'
+            status: 'Working',
+            reliability: '92%',
+            satisfaction: '90%',
+            skillLevel: 'Advanced',
+            skillPct: '80%'
         }
     ];
 
-    const showInviteSuccess = () => {
-        setIsInvitationOpen(false);
+    const showSuccess = (msg) => {
+        setSuccessMessage(msg);
         setIsSuccessOverlayOpen(true);
         setTimeout(() => setIsSuccessOverlayOpen(false), 2000);
     };
 
-    const handleViewDetails = (pro) => {
-        setSelectedPro(pro);
-        setIsDetailModalOpen(true);
+    const handleSendInvitation = (e) => {
+        e.preventDefault();
+        setIsInvitationOpen(false);
+        showSuccess('Shift Invitation Sent.');
     };
 
-    const handleInvitePro = (pro) => {
-        setSelectedPro(pro);
-        setIsInvitationOpen(true);
+    const openDetails = (pro) => {
+        setSelectedProfessional(pro);
+        setIsDetailsModalOpen(true);
     };
 
     return (
-        <div className="professionals-page">
-            <header className="dashboard-header">
-                <div className="header-info">
+        <div className="ap-container">
+            <header className="ap-header">
+                <div className="ap-header-left">
                     <h1>Assigned Professionals</h1>
                     <p>Manage your facility operations</p>
                 </div>
-                <div className="header-actions">
-                    <button className="exit-portal-btn" onClick={() => navigate('/facility/dashboard')}>
-                        <LogOut size={16} /> Exit Portal
-                    </button>
-                </div>
+                <button className="ap-exit-btn" onClick={() => navigate('/facility/dashboard')}>
+                    <LogOut size={16} /> Exit Portal
+                </button>
             </header>
 
-            <div className="professionals-content">
-                <div className="section-header-box-v2">
-                    <div className="header-text">
+            <div className="ap-main-card">
+                <div className="ap-card-top-row">
+                    <div className="ap-title-block">
                         <h2>Assigned Professionals</h2>
                         <p>Manage and communicate with your healthcare staff</p>
                     </div>
-                    <button className="applicants-badge-btn" onClick={() => navigate('/facility/applicants')}>
-                        <Users size={18} /> Applicants <span className="badge">3</span>
+                    <button className="ap-applicants-btn" onClick={() => navigate('/facility/applicants')}>
+                        <span className="ap-applicants-icon-wrapper">
+                            <UserPlus size={16} strokeWidth={2.5} />
+                        </span>
+                        Applicants
+                        <span className="ap-badge-red">3</span>
                     </button>
                 </div>
 
-                <div className="search-filter-row-v2">
-                    <div className="search-wrapper-wide">
-                        <Search size={18} />
+                <div className="ap-search-filter-row">
+                    <div className="ap-search-box">
+                        <Search size={18} color="#64748b" />
                         <input type="text" placeholder="Search by name, role, or specialization..." />
                     </div>
-                    <button className="filter-btn-blue">
+                    <button className="ap-filter-btn">
                         <Filter size={18} /> Filter
                     </button>
                 </div>
 
-                <div className="tabs-selection-row">
+                <div className="ap-tabs-segment">
                     <button 
-                        className={`tab-item ${activeTab === 'All' ? 'active' : ''}`}
+                        className={`ap-tab ${activeTab === 'All' ? 'active' : ''}`}
                         onClick={() => setActiveTab('All')}
                     >All</button>
                     <button 
-                        className={`tab-item ${activeTab === 'Active' ? 'active' : ''}`}
+                        className={`ap-tab ${activeTab === 'Active' ? 'active' : ''}`}
                         onClick={() => setActiveTab('Active')}
                     >Active</button>
                     <button 
-                        className={`tab-item ${activeTab === 'Working' ? 'active' : ''}`}
+                        className={`ap-tab ${activeTab === 'Working' ? 'active' : ''}`}
                         onClick={() => setActiveTab('Working')}
                     >Working</button>
                 </div>
 
-                <div className="professionals-list-stack">
+                <div className="ap-pro-list">
                     {professionals.map(pro => (
-                        <div key={pro.id} className="professional-pro-card">
-                            <div className="pro-card-content">
-                                <div className="pro-main-section">
-                                    <div className="avatar-box" style={{ backgroundColor: pro.color }}>
+                        <div key={pro.id} className="ap-pro-card">
+                            <div className="ap-pro-top">
+                                <div className="ap-pro-identity">
+                                    <div className="ap-avatar" style={{ backgroundColor: '#003366' }}>
                                         {pro.initials}
                                     </div>
-                                    <div className="info-text">
-                                        <div className="name-status-row">
-                                            <h3>{pro.name}</h3>
-                                            <span className={`status-pill-small ${pro.status}`}>
-                                                {pro.status}
-                                            </span>
-                                        </div>
-                                        <p className="role">{pro.role}</p>
-                                        <div className="loc-row">
-                                            <MapPin size={14} /> {pro.location}
-                                        </div>
+                                    <div className="ap-pro-namebox">
+                                        <h3>{pro.name}</h3>
+                                        <p className="ap-pro-role">{pro.role}</p>
+                                        <p className="ap-pro-loc"><MapPin size={14} /> {pro.location}</p>
                                     </div>
                                 </div>
+                                <div className={`ap-status-badge ${pro.status.toLowerCase()}`}>
+                                    {pro.status}
+                                </div>
+                            </div>
 
-                                <div className="pro-stats-section">
-                                    <div className="stat-col">
+                            <div className="ap-pro-mid">
+                                <div className="ap-mid-col">
+                                    <div className="ap-mid-item">
                                         <label>Specialization</label>
-                                        <p><strong>{pro.specialization}</strong></p>
+                                        <strong>{pro.specialization}</strong>
                                     </div>
-                                    <div className="stat-col">
+                                    <div className="ap-mid-item ap-spacing-top">
                                         <label>Rating</label>
-                                        <p className="rating-text-pro"><Star size={14} fill="#fbbf24" stroke="#fbbf24" /> <strong>{pro.rating}</strong></p>
-                                    </div>
-                                    <div className="stat-col">
-                                        <label>Certifications</label>
-                                        <div className="certs-row-mini">
-                                            {pro.certs.slice(0, 3).map((c, i) => <span key={i} className="cert-tag-mini">{c}</span>)}
-                                            {pro.certs.length > 3 && <span className="cert-more">+{pro.certs.length - 3}</span>}
+                                        <div className="ap-rating">
+                                            <Star size={16} fill="#f59e0b" color="#f59e0b" />
+                                            <strong>{pro.rating} / 5.0</strong>
                                         </div>
                                     </div>
                                 </div>
-
-                                <div className="pro-shift-section">
-                                    <div className="shift-info-box">
+                                <div className="ap-mid-col">
+                                    <div className="ap-mid-item">
                                         <label>Next Shift</label>
-                                        <p>{pro.nextShift}</p>
+                                        <strong>{pro.nextShift}</strong>
                                     </div>
-                                    <div className="shift-info-box">
+                                    <div className="ap-mid-item ap-spacing-top">
                                         <label>Shifts Completed</label>
-                                        <p><strong>{pro.completed < 10 ? `0${pro.completed}` : pro.completed}</strong></p>
+                                        <strong>{pro.completed < 10 ? `0${pro.completed}` : pro.completed}</strong>
                                     </div>
                                 </div>
+                            </div>
 
-                                <div className="pro-card-actions">
-                                    <button className="btn-pro-action details" onClick={() => handleViewDetails(pro)}><ExternalLink size={16} /> View Details</button>
-                                    <button className="btn-pro-action contact"><Mail size={16} /> Contact</button>
-                                    <button className="btn-pro-action invite" onClick={() => handleInvitePro(pro)}><UserPlus size={16} /> Invite Professional</button>
+                            <div className="ap-pro-bottom">
+                                <div className="ap-certs-section">
+                                    <label>Certifications</label>
+                                    <div className="ap-certs-list">
+                                        {pro.certs.map(cert => (
+                                            <span key={cert} className="ap-cert-pill">{cert}</span>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div className="ap-action-buttons">
+                                    <button className="ap-btn-blue" onClick={() => openDetails(pro)}><User size={16} /> View Details</button>
+                                    <button className="ap-btn-white"><Mail size={16} /> Contact</button>
+                                    <button className="ap-btn-orange" onClick={() => setIsInvitationOpen(true)}>
+                                        <Mail size={16} /> Invite Professional
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -207,188 +221,217 @@ const AssignedProfessionals = () => {
             </div>
 
             {/* Professional Details Modal */}
-            {isDetailModalOpen && selectedPro && (
-                <div className="modal-overlay">
-                    <div className="professional-details-modal">
-                        <button className="modal-close-icon-btn" onClick={() => setIsDetailModalOpen(false)}><X size={20} /></button>
-                        
-                        <div className="modal-header-section">
-                            <h2>Professional Details</h2>
-                            <p>Complete profile information for {selectedPro.name}</p>
-                        </div>
-
-                        <div className="pro-evaluation-header">
-                            <div className="eval-avatar-box" style={{ backgroundColor: selectedPro.color }}>
-                                {selectedPro.initials}
+            {isDetailsModalOpen && selectedProfessional && (
+                <div className="ap-modal-overlay">
+                    <div className="ap-details-modal">
+                        <header className="ap-inv-header">
+                            <div>
+                                <h2>Professional Details</h2>
+                                <p>Complete profile information for {selectedProfessional.name}</p>
                             </div>
-                            <div className="eval-main-info">
-                                <h3>{selectedPro.name}</h3>
-                                <p>{selectedPro.role}</p>
-                                <div className="eval-rating">
-                                    <Award size={16} color="#fbbf24" />
-                                    <span>{selectedPro.rating} Rating</span>
+                            <button className="ap-inv-close" onClick={() => setIsDetailsModalOpen(false)}>
+                                <X size={20} color="#64748b" />
+                            </button>
+                        </header>
+
+                        <div className="ap-details-hero">
+                            <div className="ap-details-avatar" style={{ backgroundColor: selectedProfessional.color }}>
+                                {selectedProfessional.initials}
+                            </div>
+                            <div className="ap-details-hero-info">
+                                <h3>{selectedProfessional.name}</h3>
+                                <p>{selectedProfessional.role}</p>
+                                <div className="ap-details-rating-badge">
+                                    <Award size={14} />
+                                    <span>{selectedProfessional.rating} / 5.0 Rating</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="pro-info-grid-v2">
-                            <div className="info-box-v2">
-                                <label>Specialization</label>
-                                <strong>{selectedPro.specialization}</strong>
-                            </div>
-                            <div className="info-box-v2">
-                                <label>Location</label>
-                                <strong>{selectedPro.location}</strong>
-                            </div>
-                            <div className="info-box-v2">
-                                <label>Shifts Completed</label>
-                                <strong>{selectedPro.completed}</strong>
-                            </div>
-                            <div className="info-box-v2">
-                                <label>Status</label>
-                                <span className={`status-tag-v2 ${selectedPro.status}`}>{selectedPro.status}</span>
-                            </div>
-                        </div>
-
-                        <div className="certs-section-details">
-                            <label>Certifications & Licenses</label>
-                            <div className="certs-list-details">
-                                {selectedPro.certs.map((c, i) => <span key={i} className="cert-badge-details">{c}</span>)}
+                        <div className="ap-details-section">
+                            <h4 className="ap-section-title-sm">Professional Information</h4>
+                            <div className="ap-info-grid">
+                                <div className="ap-info-box">
+                                    <label>Specialization</label>
+                                    <strong>{selectedProfessional.specialization}</strong>
+                                </div>
+                                <div className="ap-info-box">
+                                    <label>Location</label>
+                                    <strong>{selectedProfessional.location}</strong>
+                                </div>
+                                <div className="ap-info-box">
+                                    <label>Shifts Completed</label>
+                                    <strong>{selectedProfessional.completed}</strong>
+                                </div>
+                                <div className="ap-info-box">
+                                    <label>Status</label>
+                                    <span className={`ap-status-badge ${selectedProfessional.status.toLowerCase()}`}>
+                                        {selectedProfessional.status}
+                                    </span>
+                                </div>
                             </div>
                         </div>
 
-                        <div className="performance-metrics">
-                            <label>Performance Metrics</label>
-                            <div className="metric-row">
-                                <div className="metric-info">
+                        <div className="ap-details-section">
+                            <h4 className="ap-section-title-sm">Certifications & Licenses</h4>
+                            <div className="ap-certs-list">
+                                {selectedProfessional.certs.map(cert => (
+                                    <span key={cert} className="ap-cert-pill">{cert}</span>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="ap-details-section">
+                            <h4 className="ap-section-title-sm">Performance Metrics</h4>
+                            <div className="ap-metric-row">
+                                <div className="ap-metric-labels">
                                     <span>Reliability</span>
-                                    <span className="perc">{selectedPro.reliability}%</span>
+                                    <span className="ap-metric-val dark-blue">{selectedProfessional.reliability}</span>
                                 </div>
-                                <div className="metric-bar-bg">
-                                    <div className="metric-bar-fill reliability" style={{ width: `${selectedPro.reliability}%` }}></div>
+                                <div className="ap-progress-track">
+                                    <div className="ap-progress-fill dark-blue" style={{width: selectedProfessional.reliability}}></div>
                                 </div>
                             </div>
-                            <div className="metric-row">
-                                <div className="metric-info">
+                            <div className="ap-metric-row">
+                                <div className="ap-metric-labels">
                                     <span>Patient Satisfaction</span>
-                                    <span className="perc">{selectedPro.satisfaction}%</span>
+                                    <span className="ap-metric-val green">{selectedProfessional.satisfaction}</span>
                                 </div>
-                                <div className="metric-bar-bg">
-                                    <div className="metric-bar-fill satisfaction" style={{ width: `${selectedPro.satisfaction}%` }}></div>
+                                <div className="ap-progress-track">
+                                    <div className="ap-progress-fill green" style={{width: selectedProfessional.satisfaction}}></div>
                                 </div>
                             </div>
-                            <div className="skill-level-row">
-                                <span>Skill Level</span>
-                                <span className="levelExpert">{selectedPro.level}</span>
-                            </div>
-                            <div className="metric-bar-bg">
-                                <div className="metric-bar-fill skill" style={{ width: '100%' }}></div>
+                            <div className="ap-metric-row">
+                                <div className="ap-metric-labels">
+                                    <span>Skill Level</span>
+                                    <span className="ap-metric-val orange">{selectedProfessional.skillLevel}</span>
+                                </div>
+                                <div className="ap-progress-track">
+                                    <div className="ap-progress-fill orange" style={{width: selectedProfessional.skillPct}}></div>
+                                </div>
                             </div>
                         </div>
 
-                        <div className="next-shift-box-v2">
+                        <div className="ap-details-next-shift">
                             <label>Next Scheduled Shift</label>
-                            <div className="shift-content">
-                                <span className="blue-text">{selectedPro.nextShift}</span>
-                            </div>
+                            <p>{selectedProfessional.nextShift}</p>
                         </div>
 
-                        <div className="modal-footer-v2">
-                            <button className="btn-footer-close" onClick={() => setIsDetailModalOpen(false)}>Close</button>
-                            <button className="btn-footer-contact">Contact Professional</button>
+                        <div className="ap-details-footer">
+                            <button className="ap-btn-inv-cancel" onClick={() => setIsDetailsModalOpen(false)}>Close</button>
+                            <button className="ap-btn-inv-send">Contact Professional</button>
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* Invitation Modal */}
-            {isInvitationOpen && selectedPro && (
-                <div className="modal-overlay">
-                    <div className="custom-invitation-modal">
-                        <header className="invitation-header">
+            {/* Custom Invitation Modal */}
+            {isInvitationOpen && (
+                <div className="ap-modal-overlay">
+                    <div className="ap-invitation-modal">
+                        <header className="ap-inv-header">
                             <div>
                                 <h2>Custom Shift Invitation</h2>
                                 <p>Send custom shift invitation to the professional.</p>
                             </div>
-                            <button className="inv-close" onClick={() => setIsInvitationOpen(false)}><X size={24} /></button>
+                            <button className="ap-inv-close" onClick={() => setIsInvitationOpen(false)}>
+                                <X size={20} color="#64748b" />
+                            </button>
                         </header>
 
-                        <div className="invitation-form">
-                            <div className="inv-form-group">
+                        <div className="ap-inv-form">
+                            <div className="ap-form-group">
                                 <label>Shift Date *</label>
-                                <div className="inv-input-box">
-                                    <Calendar size={18} />
-                                    <span>Tuesday, February 10, 2026</span>
+                                <div className="ap-input-with-icon">
+                                    <Calendar size={18} color="#64748b" />
+                                    <input type="text" defaultValue="Tuesday, February 10, 2026" readOnly />
                                 </div>
                             </div>
-                            <div className="inv-form-group">
+                            <div className="ap-form-group">
                                 <label>Department *</label>
-                                <select className="inv-select">
+                                <select className="ap-select">
                                     <option>Emergency Department</option>
                                 </select>
                             </div>
-                            <div className="inv-form-group">
+                            <div className="ap-form-group">
                                 <label>Status</label>
-                                <select className="inv-select">
+                                <select className="ap-select">
                                     <option>Open</option>
                                 </select>
                             </div>
 
-                            <label className="section-title">Shift Requirements *</label>
-                            <div className="inv-requirement-card">
-                                <h3>Shift 1</h3>
-                                <div className="inv-grid">
-                                    <div className="inv-field">
+                            <label className="ap-section-title">Shift Requirements *</label>
+                            
+                            <div className="ap-req-block">
+                                <div className="ap-req-top">
+                                    <h3>Shift 1</h3>
+                                </div>
+                                <div className="ap-req-grid">
+                                    <div className="ap-form-group">
                                         <label>Role</label>
-                                        <select className="inv-field-select"><option>{selectedPro.role}</option></select>
+                                        <select className="ap-select"><option>Registered Nurse (RN)</option></select>
                                     </div>
-                                    <div className="inv-field">
+                                    <div className="ap-form-group">
                                         <label>Shift Type</label>
-                                        <select className="inv-field-select"><option>Day Shift (7AM - 3PM)</option></select>
+                                        <select className="ap-select"><option>Day Shift (7AM - 3PM)</option></select>
                                     </div>
-                                    <div className="inv-field">
+                                    <div className="ap-form-group">
                                         <label>Facility</label>
-                                        <input className="inv-field-input" defaultValue="St. Mary's Hospital" />
+                                        <input type="text" className="ap-input" defaultValue="St. Mary's Hospital" />
                                     </div>
-                                    <div className="inv-field">
+                                    <div className="ap-form-group">
                                         <label>Priority Level</label>
-                                        <select className="inv-field-select"><option>Normal</option></select>
+                                        <select className="ap-select"><option>Normal</option></select>
                                     </div>
-                                    <div className="inv-field">
+                                    <div className="ap-form-group">
                                         <label>Number of Staff Needed</label>
-                                        <input className="inv-field-input" defaultValue="1" />
+                                        <input type="number" className="ap-input" defaultValue="1" />
                                     </div>
-                                    <div className="inv-field">
-                                        <label>$ Hourly Rate (Payout) *</label>
-                                        <div className="inv-currency-box">
-                                            <span>$ 40</span>
-                                            <span className="unit">/hour</span>
+                                    <div className="ap-form-group ap-full-width">
+                                        <label><span className="ap-orange-text">$</span> Hourly Rate (Payout) *</label>
+                                        <div className="ap-currency-input-wrapper">
+                                            <span className="ap-currency-symbol">$</span>
+                                            <input type="text" className="ap-currency-input" defaultValue="40" />
+                                            <span className="ap-currency-unit">/hour</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="inv-form-group">
+                            <div className="ap-form-group ap-special-note">
                                 <label>Special Note</label>
-                                <textarea className="inv-textarea" placeholder="Any additional information or special circumstances..."></textarea>
+                                <textarea className="ap-textarea" placeholder="Any additional information or special circumstances..."></textarea>
                             </div>
 
-                            <div className="inv-footer">
-                                <button className="btn-inv-cancel" onClick={() => setIsInvitationOpen(false)}>Cancel</button>
-                                <button className="btn-inv-send" onClick={showInviteSuccess}>Send Invitation</button>
+                            <div className="ap-inv-footer">
+                                <button className="ap-btn-inv-cancel" onClick={() => setIsInvitationOpen(false)}>Cancel</button>
+                                <button className="ap-btn-inv-send" onClick={handleSendInvitation}>Send Invitation</button>
                             </div>
                         </div>
                     </div>
                 </div>
             )}
 
+            {/* Success Confetti Modal Overlay */}
             {isSuccessOverlayOpen && (
-                <div className="success-overlay-fixed">
-                    <div className="success-card-v2">
-                        <div className="check-ring">
-                            <CheckCircle2 size={64} color="#003366" />
+                <div className="ap-modal-overlay">
+                    <div className="ap-success-modal">
+                        <div className="ap-check-wrapper">
+                            <div className="ap-confetti">
+                                <div className="ap-particle ap-p1"></div>
+                                <div className="ap-particle ap-p2"></div>
+                                <div className="ap-particle ap-p3"></div>
+                                <div className="ap-particle ap-p4"></div>
+                                <div className="ap-particle ap-p5"></div>
+                                <div className="ap-particle ap-p6"></div>
+                                <div className="ap-particle ap-p7"></div>
+                                <div className="ap-particle ap-p8"></div>
+                            </div>
+                            <div className="ap-check-circle">
+                                <Check size={36} strokeWidth={4} color="white" />
+                            </div>
                         </div>
-                        <h3>Shift Invitation Sent.</h3>
+                        <h2 className="ap-success-message">{successMessage}</h2>
                     </div>
                 </div>
             )}

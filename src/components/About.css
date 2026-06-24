@@ -1,12 +1,25 @@
 .about-section {
-  padding: 100px 0;
+  padding: 80px 0;
   max-width: 900px !important;
   margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 60px 0;
+  }
 }
 
 .about-header {
   text-align: left;
   margin-bottom: 50px;
+}
+
+@media (max-width: 768px) {
+  .about-header {
+    margin-bottom: 30px;
+    text-align: center;
+  }
 }
 
 .about-main-title {
@@ -16,11 +29,23 @@
   margin: 20px 0;
 }
 
+@media (max-width: 768px) {
+  .about-main-title {
+    font-size: 32px;
+  }
+}
+
 .about-intro {
   font-size: 16px;
   color: #4A5568;
   max-width: 600px;
   line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .about-intro {
+    margin: 0 auto;
+  }
 }
 
 .title-underline {
@@ -30,10 +55,22 @@
   margin-top: 30px;
 }
 
+@media (max-width: 768px) {
+  .title-underline {
+    margin: 20px auto 0;
+  }
+}
+
 .about-content {
   display: flex;
   flex-direction: column;
   gap: 50px;
+}
+
+@media (max-width: 768px) {
+  .about-content {
+    gap: 30px;
+  }
 }
 
 .about-subtitle {
@@ -41,6 +78,13 @@
   font-weight: 800;
   color: #003366;
   margin-bottom: 25px;
+}
+
+@media (max-width: 768px) {
+  .about-subtitle {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
 }
 
 .about-text {
@@ -54,6 +98,12 @@
   padding: 40px;
   border-radius: 20px;
   border-left: 5px solid #EBF4FF;
+}
+
+@media (max-width: 768px) {
+  .approach-pill {
+    padding: 25px;
+  }
 }
 
 .approach-title {
@@ -92,9 +142,10 @@
 
 @media (max-width: 600px) {
   .about-main-title {
-    font-size: 32px;
+    font-size: 28px;
   }
   .approach-pill {
-    padding: 25px;
+    padding: 20px;
   }
 }
+

@@ -1,123 +1,112 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
-    X, 
-    Download, 
-    CheckCircle, 
-    Clock,
-    DollarSign
+    Download,
+    DollarSign,
+    Calendar
 } from 'lucide-react';
+import '../pages/Invoices.css';
 
 const InvoiceDetail = ({ invoice, onClose }) => {
     const navigate = useNavigate();
 
     return (
-        <div className="modal-overlay">
-            <div className="invoice-detail-modal">
-                <div className="modal-header">
-                    <div className="inv-title">
+        <div className="imd-overlay">
+            <div className="imd-modal">
+                <div className="imd-header">
+                    <div className="imd-title">
                         <h2>{invoice.id}</h2>
                         <p>January 2026</p>
                     </div>
-                    <span className={`status-badge ${invoice.status.toLowerCase()}`}>{invoice.status}</span>
-                    <button className="close-btn" onClick={onClose}><X size={24} /></button>
+                    <span className={`inc-badge-status inc-${invoice.status.toLowerCase()}`}>
+                        {invoice.status}
+                    </span>
                 </div>
 
-                <div className="inv-pro-info-grid">
-                    <div className="pro-info-item">
-                        <label>Sarah Johnson</label>
+                <div className="imd-grid-3">
+                    <div className="imd-info-block">
+                        <label>{invoice.staff}</label>
                         <p>RN</p>
                     </div>
-                    <div className="pro-info-item">
+                    <div className="imd-info-block">
                         <label>Facility</label>
-                        <p>St. Mary's Hospital</p>
+                        <p>{invoice.hospital}</p>
                     </div>
-                    <div className="pro-info-item">
+                    <div className="imd-info-block">
                         <label>Department</label>
                         <p>Emergency</p>
                     </div>
                 </div>
 
-                <div className="inv-period-banner">
-                    <div className="banner-icon-box">
-                        <CalendarIcon size={20} />
-                    </div>
-                    <div className="banner-text">
-                        <strong>Period: {invoice.period}</strong>
-                        <p>Day Shift: {invoice.schedule}</p>
+                <div className="imd-banner">
+                    <span>Shift Date & Time</span>
+                    <strong><Calendar size={16} /> Period: {invoice.period}</strong>
+                    <p>Day Shift: {invoice.schedule}</p>
+                </div>
+
+                <div className="imd-section">
+                    <h3 className="imd-section-title">Shift Details</h3>
+                    <div className="imd-dates-grid">
+                        <div className="imd-date-item"><strong>Feb 10</strong><span>07:00 - 15:00</span></div>
+                        <div className="imd-date-item"><strong>Feb 11</strong><span>07:00 - 15:00</span></div>
+                        <div className="imd-date-item"><strong>Feb 12</strong><span>07:00 - 15:00</span></div>
+                        <div className="imd-date-item"><strong>Feb 13</strong><span>07:00 - 15:00</span></div>
+                        <div className="imd-date-item"><strong>Feb 14</strong><span>07:00 - 15:00</span></div>
+                        <div className="imd-date-item"><strong>Feb 15</strong><span>07:00 - 15:00</span></div>
+                        
+                        <div className="imd-total-badge">48h</div>
                     </div>
                 </div>
 
-                <div className="inv-details-section">
-                    <h3>Shift Details</h3>
-                    <div className="inv-days-scroll-grid">
-                        {[
-                            { day: 'Feb 10', time: '07:00 - 15:00' },
-                            { day: 'Feb 11', time: '07:00 - 15:00' },
-                            { day: 'Feb 12', time: '07:00 - 15:00' },
-                            { day: 'Feb 13', time: '07:00 - 15:00' },
-                            { day: 'Feb 14', time: '07:00 - 15:00' },
-                            { day: 'Feb 15', time: '07:00 - 15:00' },
-                        ].map((item, i) => (
-                            <div key={i} className="inv-day-tile">
-                                <span className="day-label">{item.day}</span>
-                                <span className="time-val">{item.time}</span>
-                            </div>
-                        ))}
-                        <div className="inv-total-hours-tile">
-                            48h
+                <div className="imd-section">
+                    <h3 className="imd-section-title">Line Items Breakdown</h3>
+                    
+                    <div className="imd-line-item">
+                        <div className="imd-li-left">
+                            <h4>RN Services - {invoice.staff}</h4>
+                            <p>160 hours × $45/hr</p>
                         </div>
+                        <div className="imd-li-right imd-blue">$1,950</div>
+                    </div>
+                    
+                    <div className="imd-line-item">
+                        <div className="imd-li-left">
+                            <h4>Breaks</h4>
+                            <p>(1h per week) 6 hours × $25/hr</p>
+                        </div>
+                        <div className="imd-li-right imd-red">- $150</div>
+                    </div>
+                    
+                    <div className="imd-line-item">
+                        <div className="imd-li-left">
+                            <h4>Overtime</h4>
+                            <p>(1h per week) 6 hours × $40/hr</p>
+                        </div>
+                        <div className="imd-li-right imd-blue">None</div>
                     </div>
                 </div>
 
-                <div className="inv-line-items-section">
-                    <h3>Line Items Breakdown</h3>
-                    <div className="inv-breakdown-table">
-                        <div className="inv-breakdown-row">
-                            <div className="item-desc">
-                                <h4>RN Services - {invoice.staff}</h4>
-                                <p>160 hours × $45/hr</p>
-                            </div>
-                            <div className="item-price">$1,950</div>
-                        </div>
-                        <div className="inv-breakdown-row">
-                            <div className="item-desc">
-                                <h4>Breaks</h4>
-                                <p>(1h per week) 6 hours × $25/hr</p>
-                            </div>
-                            <div className="item-price negative">- $150</div>
-                        </div>
-                        <div className="inv-breakdown-row">
-                            <div className="item-desc">
-                                <h4>Overtime</h4>
-                                <p>(1h per week) 6 hours × $40/hr</p>
-                            </div>
-                            <div className="item-price blue">None</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="inv-footer-summary">
-                    <div className="summary-block highlight-blue">
+                <div className="imd-summary-box">
+                    <div className="imd-sum-block">
                         <label>Total Hours</label>
-                        <p className="val">48h</p>
+                        <strong>48h</strong>
                     </div>
-                    <div className="summary-block highlight-blue">
+                    <div className="imd-sum-block">
                         <label>Hourly Rate</label>
-                        <p className="val">$45</p>
+                        <strong>$45</strong>
                     </div>
-                    <div className="summary-block highlight-blue">
+                    <div className="imd-sum-block">
                         <label>Total Amount</label>
-                        <p className="val">$1800</p>
+                        <strong>{invoice.amount}</strong>
                     </div>
                 </div>
 
-                <div className="modal-footer-actions">
-                    <button className="btn-secondary" onClick={onClose}>Close</button>
-                    <button className="btn-primary-dark"><Download size={18} /> Download PDF</button>
+                <div className="imd-footer-buttons">
+                    <button className="imd-btn imd-btn-close" onClick={onClose}>Close</button>
+                    <button className="imd-btn imd-btn-dl"><Download size={16} /> Download PDF</button>
                     {invoice.status === 'Unpaid' && (
-                        <button className="btn-success-green" onClick={() => navigate('/facility/billing')}>
-                            <DollarSign size={18} /> Pay Now
+                        <button className="imd-btn imd-btn-pay" onClick={() => navigate('/facility/billing')}>
+                            <DollarSign size={16} /> Pay Now
                         </button>
                     )}
                 </div>
@@ -125,9 +114,5 @@ const InvoiceDetail = ({ invoice, onClose }) => {
         </div>
     );
 };
-
-const CalendarIcon = ({ size }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-);
 
 export default InvoiceDetail;

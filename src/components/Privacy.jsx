@@ -186,7 +186,7 @@ const Privacy = () => {
               <ul className="policy-list">
                 <li><strong>Email:</strong> info@edmsolutions.com</li>
                 <li><strong>Phone:</strong> (484) 254-4877</li>
-                <li><strong>Address:</strong> 1042 Evans Street, St 105, Bethlehem, PA 18015</li>
+                <li><strong>Address:</strong> 1042 Evans street ,Suite 105, Bethlehem. PA. 18015</li>
               </ul>
             </section>
           </div>

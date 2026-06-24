@@ -1,4 +1,4 @@
-﻿.facility-layout {
+.facility-layout {
     display: flex;
     min-height: 100vh;
     background-color: #f8fafc;
@@ -23,83 +23,8 @@
     padding: 32px;
 }
 
-.facility-sidebar {
 
-    width: 280px;
-    background: white;
-    border-right: 1px solid #eef2f6;
-    display: flex;
-    flex-direction: column;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-}
-
-.sidebar-header {
-    padding: 32px 24px;
-}
-
-.facility-brand {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.brand-icon {
-    width: 44px;
-    height: 44px;
-    background-color: #003366;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 51, 102, 0.15);
-}
-
-.brand-text h3 {
-    font-size: 1rem;
-    font-weight: 800;
-    color: #003366;
-    margin: 0;
-    font-family: 'Outfit', sans-serif;
-}
-
-.brand-text span {
-    font-size: 0.75rem;
-    color: #94a3b8;
-    font-weight: 600;
-    display: block;
-}
-
-
-.sidebar-nav {
-    flex: 1;
-    padding: 12px 16px;
-    overflow-y: auto;
-}
-
-.menu-item {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    padding: 12px 20px;
-    color: #475569;
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 700;
-    border-radius: 14px;
-    margin-bottom: 8px;
-    transition: all 0.2s;
-    cursor: pointer;
-}
-
-.item-main {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex: 1;
-}
+/* Sidebar styles moved to Sidebar.css */
 
 
 /* --- ACTIVITY SPECIFIC STYLES --- */
@@ -713,92 +638,8 @@
     cursor: pointer;
 }
 
-.menu-item:hover {
-    background: #f8fafc;
-    color: #003366;
-}
 
-.menu-item.active {
-    background: #003366;
-    color: white;
-    box-shadow: 0 4px 12px rgba(0, 51, 102, 0.2);
-}
-
-.menu-item.active-parent {
-    background: #f1f5f9;
-    color: #003366;
-    border: 1px solid #e2e8f0;
-}
-
-.menu-item.active .item-icon {
-    color: white;
-}
-
-.menu-item.active-parent .item-icon {
-    color: #003366;
-}
-
-.menu-item.active-parent .submenu-arrow {
-    color: #003366;
-}
-
-.item-icon {
-    display: flex;
-    align-items: center;
-    color: #64748b;
-}
-
-
-.has-submenu {
-    justify-content: space-between;
-}
-
-.submenu-arrow {
-    transition: transform 0.3s;
-    color: #94a3b8;
-}
-
-.active-parent .submenu-arrow {
-    color: white;
-}
-
-.submenu-arrow.rotated {
-    transform: rotate(180deg);
-}
-
-.submenu {
-    padding: 4px 12px 12px 12px;
-}
-
-.submenu-item {
-    display: block;
-    text-decoration: none;
-    margin-bottom: 4px;
-    border-radius: 12px;
-    transition: all 0.2s;
-}
-
-.sub-active-capsule {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 20px;
-    border-radius: 12px;
-    color: #475569;
-    font-size: 0.85rem;
-    font-weight: 700;
-    transition: all 0.2s;
-}
-
-.submenu-item.active .sub-active-capsule {
-    background: #003366;
-    color: white;
-    box-shadow: 0 4px 12px rgba(0, 51, 102, 0.2);
-}
-
-.submenu-item:hover .sub-active-capsule {
-    background: #f1f5f9;
-}
+/* Navigation menu items moved to Sidebar.css */
 
 .submenu-item.active:hover .sub-active-capsule {
     background: #003366;

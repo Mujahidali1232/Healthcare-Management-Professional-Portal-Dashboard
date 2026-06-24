@@ -1,6 +1,12 @@
 .compliance-page {
-  padding: 80px 0;
+  padding: 60px 0;
   background-color: #F8FAFC;
+}
+
+@media (max-width: 768px) {
+  .compliance-page {
+    padding: 30px 0;
+  }
 }
 
 .compliance-page-card {
@@ -12,9 +18,28 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
+@media (max-width: 1024px) {
+  .compliance-page-card {
+    padding: 40px;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .compliance-page-card {
+    padding: 30px 20px;
+  }
+}
+
 .compliance-header {
   text-align: center;
   margin-bottom: 60px;
+}
+
+@media (max-width: 768px) {
+  .compliance-header {
+    margin-bottom: 40px;
+  }
 }
 
 .compliance-badge {
@@ -27,6 +52,7 @@
   letter-spacing: 1px;
   margin-bottom: 20px;
   display: inline-block;
+  text-transform: uppercase;
 }
 
 .compliance-main-title {
@@ -34,6 +60,12 @@
   font-weight: 800;
   color: #1A365D;
   margin: 0 0 15px;
+}
+
+@media (max-width: 768px) {
+  .compliance-main-title {
+    font-size: 32px;
+  }
 }
 
 .compliance-subtitle {
@@ -51,6 +83,7 @@
   font-size: 13px;
   color: #718096;
   font-weight: 600;
+  flex-wrap: wrap;
 }
 
 .compliance-layout {
@@ -58,9 +91,22 @@
   gap: 40px;
 }
 
+@media (max-width: 1024px) {
+  .compliance-layout {
+    flex-direction: column;
+    gap: 40px;
+  }
+}
+
 .compliance-sidebar {
   width: 280px;
   flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .compliance-sidebar {
+    width: 100%;
+  }
 }
 
 .sidebar-title {
@@ -69,6 +115,7 @@
   color: #1A365D;
   margin-bottom: 25px;
   letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .sidebar-nav {
@@ -162,6 +209,15 @@
   margin-bottom: 30px;
 }
 
+@media (max-width: 600px) {
+  .primary-commitment {
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    gap: 15px;
+  }
+}
+
 .commitment-icon {
   width: 50px;
   height: 50px;
@@ -171,6 +227,7 @@
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  flex-shrink: 0;
 }
 
 .commitment-text h3 {
@@ -199,6 +256,13 @@
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
+  gap: 15px;
+}
+
+@media (max-width: 600px) {
+  .accordion-summary {
+    padding: 15px 20px;
+  }
 }
 
 .section-meta {
@@ -219,10 +283,17 @@
 .chevron-icon {
   font-size: 18px;
   color: #3182CE;
+  flex-shrink: 0;
 }
 
 .accordion-content {
   padding: 0 30px 30px;
+}
+
+@media (max-width: 600px) {
+  .accordion-content {
+    padding: 0 20px 20px;
+  }
 }
 
 .accordion-content p {
@@ -246,6 +317,7 @@
 .compliance-pill-tags {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .pill-tag {
@@ -266,6 +338,13 @@
   margin-top: 50px;
 }
 
+@media (max-width: 768px) {
+  .compliance-support-card {
+    padding: 30px 20px;
+    margin-top: 30px;
+  }
+}
+
 .compliance-support-card h3 {
   font-size: 24px;
   margin-bottom: 10px;
@@ -281,6 +360,12 @@
   display: flex;
   justify-content: center;
   gap: 15px;
+}
+
+@media (max-width: 480px) {
+  .compliance-btns {
+    flex-direction: column;
+  }
 }
 
 .btn-white {
@@ -303,21 +388,3 @@
   cursor: pointer;
 }
 
-@media (max-width: 1024px) {
-  .compliance-layout {
-    flex-direction: column;
-  }
-  .compliance-sidebar {
-    width: 100%;
-  }
-}
-
-@media (max-width: 1024px) {
-  .compliance-content-wrapper {
-    flex-direction: column;
-  }
-  .compliance-sidebar {
-    width: 100%;
-    position: static;
-  }
-}

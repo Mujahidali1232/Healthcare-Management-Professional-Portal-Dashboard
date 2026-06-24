@@ -13,13 +13,21 @@ import {
     ChevronDown, 
     ArrowLeft, 
     LogOut,
-    Radio
+    User
 } from 'lucide-react';
+import './Sidebar.css';
 
 const Sidebar = () => {
     const navigate = useNavigate();
-    const [shiftsOpen, setShiftsOpen] = useState(false);
-    const [timesheetsOpen, setTimesheetsOpen] = useState(true);
+    const [shiftOpen, setShiftOpen] = useState(true);
+    const [profileOpen, setProfileOpen] = useState(true);
+
+    const SignalIcon = () => (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>
+            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+        </svg>
+    );
 
     const menuItems = [
         { name: 'Dashboard', icon: <LayoutGrid size={20} />, path: 'dashboard' },
@@ -28,31 +36,30 @@ const Sidebar = () => {
             icon: <UserPlus size={20} />, 
             path: 'shifts',
             hasSubmenu: true,
-            isOpen: shiftsOpen,
-            toggle: () => setShiftsOpen(!shiftsOpen),
+            isOpen: shiftOpen,
+            toggle: () => setShiftOpen(!shiftOpen),
             submenu: [
-                { name: 'Post Shifts', icon: <UserPlus size={18} />, path: 'shifts' },
-                { name: 'Shift Status', icon: <Radio size={18} />, path: 'shifts-status' },
+                { name: 'Shift Status', icon: <SignalIcon />, path: 'shifts-status' },
                 { name: 'Applicants', icon: <Users size={18} />, path: 'applicants' }
             ]
         },
         { name: 'Assigned Professionals', icon: <Users size={20} />, path: 'professionals' },
+        { name: 'Timesheets', icon: <Clock size={20} />, path: 'timesheets' },
+        { name: 'Timesheet Approvals', icon: <FileCheck size={20} />, path: 'timesheets-activity' },
+        { name: 'Invoices', icon: <FileText size={20} />, path: 'invoices' },
+        { name: 'Messaging', icon: <MessageSquare size={20} />, path: 'messaging' },
+        { name: 'Notifications', icon: <Bell size={20} />, path: 'notifications' },
         { 
-            name: 'Timesheets', 
-            icon: <Clock size={20} />, 
-            path: 'timesheets',
+            name: 'Facility Profile', 
+            icon: <Building2 size={20} />, 
+            path: 'profile',
             hasSubmenu: true,
-            isOpen: timesheetsOpen,
-            toggle: () => setTimesheetsOpen(!timesheetsOpen),
+            isOpen: profileOpen,
+            toggle: () => setProfileOpen(!profileOpen),
             submenu: [
-                { name: 'Timesheet Review', icon: <Clock size={18} />, path: 'timesheets' },
-                { name: 'Timesheet Activity', icon: <FileCheck size={18} />, path: 'timesheets-activity' }
+                { name: 'User Role Managment', icon: <User size={18} fill="currentColor" strokeWidth={2}/>, path: 'role-management' }
             ]
         },
-        { name: 'Invoices', icon: <FileText size={20} />, path: 'invoices' },
-        { name: 'Facility Profile', icon: <Building2 size={20} />, path: 'profile' },
-        { name: 'Notifications', icon: <Bell size={20} />, path: 'notifications' },
-        { name: 'Messaging', icon: <MessageSquare size={20} />, path: 'messaging' },
     ];
 
     return (
@@ -74,28 +81,29 @@ const Sidebar = () => {
                     <div key={index} className="menu-group">
                         {item.hasSubmenu ? (
                             <>
-                                <div 
-                                    className={`menu-item has-submenu ${item.isOpen ? 'active-parent' : ''}`}
-                                    onClick={item.toggle}
+                                <NavLink 
+                                    to={item.path}
+                                    className={({ isActive }) => `menu-item has-submenu ${isActive || item.isOpen ? 'active-parent' : ''}`}
+                                    onClick={(e) => {
+                                        item.toggle();
+                                    }}
                                 >
                                     <div className="item-main">
                                         <span className="item-icon">{item.icon}</span>
                                         <span className="item-text">{item.name}</span>
                                     </div>
                                     <ChevronDown className={`submenu-arrow ${item.isOpen ? 'rotated' : ''}`} size={16} />
-                                </div>
+                                </NavLink>
                                 {item.isOpen && (
                                     <div className="submenu">
                                         {item.submenu.map((sub, idx) => (
                                             <NavLink 
                                                 key={idx}
                                                 to={sub.path}
-                                                className={({ isActive }) => `submenu-item ${isActive ? 'active' : ''}`}
+                                                className={({ isActive }) => `submenu-item ${isActive ? 'active-sub' : ''}`}
                                             >
-                                                <div className="sub-active-capsule">
-                                                    <span className="sub-icon">{sub.icon}</span>
-                                                    <span className="sub-text">{sub.name}</span>
-                                                </div>
+                                                <span className="sub-icon">{sub.icon}</span>
+                                                <span className="sub-text">{sub.name}</span>
                                             </NavLink>
                                         ))}
                                     </div>
@@ -118,12 +126,12 @@ const Sidebar = () => {
 
             <div className="sidebar-footer">
                 <div className="footer-links">
-                    <button className="footer-link-btn back-btn" onClick={() => navigate('/portals')}>
-                        <span className="footer-icon-circle"><ArrowLeft size={16} /></span>
+                    <button className="back-portals-btn" onClick={() => navigate('/portals')}>
+                        <span><ArrowLeft size={16} strokeWidth={2.5} /></span>
                         Back to Portals
                     </button>
-                    <button className="footer-link-btn logout-link" onClick={() => navigate('/facility/auth')}>
-                        <LogOut size={18} /> Logout
+                    <button className="logout-link" onClick={() => navigate('/facility/auth')}>
+                        <LogOut size={18} strokeWidth={2.5} /> Logout
                     </button>
                 </div>
             </div>

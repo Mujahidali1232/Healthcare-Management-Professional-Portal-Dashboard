@@ -1,0 +1,446 @@
+/* BillingCenter.css */
+
+.bc-container {
+    padding: 32px;
+    font-family: 'Inter', sans-serif;
+    color: #334155;
+    background-color: #f8fafc;
+    min-height: 100vh;
+}
+
+/* Header */
+.bc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.bc-header-info h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #003366;
+    margin: 0 0 4px 0;
+}
+
+.bc-header-info p {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.bc-go-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid #cbd5e1;
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: #0f172a;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.bc-go-back:hover {
+    background: #f1f5f9;
+}
+
+/* Profile Banner */
+.bc-profile-banner {
+    background: #002244;
+    border-radius: 12px;
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    color: white;
+}
+
+.bc-profile-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.bc-avatar-circle {
+    width: 56px;
+    height: 56px;
+    background: white;
+    color: #003366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.bc-profile-info h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.bc-profile-info p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #93c5fd;
+}
+
+.bc-profile-right {
+    display: flex;
+    gap: 16px;
+}
+
+.bc-translucent-box {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px 24px;
+    min-width: 150px;
+}
+
+.bc-translucent-box label {
+    display: block;
+    font-size: 0.75rem;
+    color: #93c5fd;
+    margin-bottom: 4px;
+}
+
+.bc-translucent-box strong {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Verified Account */
+.bc-verified-account {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.bc-verified-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.bc-v-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bc-v-title h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: #16a34a;
+    font-weight: 700;
+}
+
+.bc-badge-verified {
+    background: #22c55e;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.bc-account-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.bc-acct-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    font-size: 0.85rem;
+}
+
+.bc-acct-row label {
+    color: #16a34a;
+}
+
+.bc-acct-row strong {
+    color: #14532d;
+    font-weight: 700;
+}
+
+/* Info Alert */
+.bc-info-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 16px;
+    border-radius: 8px;
+    color: #1e40af;
+    margin-bottom: 32px;
+}
+
+.bc-info-alert p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* Split Layout */
+.bc-split-layout {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr;
+    gap: 32px;
+    align-items: start;
+}
+
+/* Form Section */
+.bc-form-container {
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+.bc-form-header {
+    margin-bottom: 24px;
+}
+
+.bc-form-header h2 {
+    font-size: 1.2rem;
+    color: #003366;
+    margin: 0 0 4px 0;
+    font-weight: 800;
+}
+
+.bc-form-header p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.bc-form-section {
+    margin-bottom: 32px;
+}
+
+.bc-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.bc-section-title h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: #003366;
+    font-weight: 700;
+}
+
+.bc-input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.bc-field {
+    margin-bottom: 12px;
+}
+
+.bc-col-span-2 {
+    grid-column: span 2;
+}
+
+.bc-field label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.bc-asterisk {
+    color: #ef4444;
+}
+
+.bc-input, .bc-select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #334155;
+    background: white;
+    box-sizing: border-box;
+}
+
+.bc-input:focus, .bc-select:focus {
+    outline: none;
+    border-color: #003366;
+}
+
+.bc-hint {
+    display: block;
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.bc-form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 24px;
+    margin-top: 32px;
+}
+
+.bc-btn-cancel {
+    padding: 12px 32px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 24px;
+    color: #003366;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bc-btn-submit {
+    padding: 12px 32px;
+    background: #003366;
+    border: none;
+    border-radius: 24px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Payment Summary Panel */
+.bc-summary-container {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.bc-summary-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #003366;
+    margin: 0 0 24px 0;
+    border-bottom: 1px solid #eff6ff;
+    padding-bottom: 16px;
+}
+
+.bc-summary-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.bc-summary-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    color: #475569;
+}
+
+.bc-summary-line strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.bc-summary-line.red strong {
+    color: #dc2626;
+}
+
+.bc-summary-line.subtotal strong {
+    font-size: 1.05rem;
+}
+
+.bc-summary-line.platform {
+    margin-top: -8px;
+}
+
+.bc-summary-divider {
+    border-top: 1px dashed #cbd5e1;
+    margin: 8px 0;
+}
+
+.bc-summary-divider-solid {
+    border-top: 1px solid #e2e8f0;
+    margin: 8px 0;
+}
+
+.bc-summary-fees-box {
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bc-summary-line.yellow span {
+    color: #854d0e;
+    font-size: 0.85rem;
+}
+
+.bc-summary-line.yellow strong {
+    color: #854d0e;
+}
+
+.bc-summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0;
+}
+
+.bc-summary-total span {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.bc-total-green {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #22c55e;
+}
+
+.bc-payment-details-footer h4 {
+    margin: 16px 0 8px 0;
+    font-size: 0.9rem;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.bc-payment-details-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bc-payment-details-footer li {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 6px;
+    padding-left: 12px;
+    position: relative;
+}
+
+.bc-payment-details-footer li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #94a3b8;
+}

@@ -1,13 +1,13 @@
 .cta-section {
-  padding: 100px 0;
+  padding: 80px 0;
   background-color: var(--white);
   text-align: center;
 }
 
-.careers-badge {
-  background-color: #EBF8FF;
-  color: #3182CE;
-  margin-bottom: 20px;
+@media (max-width: 768px) {
+  .cta-section {
+    padding: 60px 0;
+  }
 }
 
 .cta-title {
@@ -17,10 +17,22 @@
   margin-bottom: 12px;
 }
 
+@media (max-width: 768px) {
+  .cta-title {
+    font-size: 24px;
+  }
+}
+
 .cta-subtitle {
   font-size: 14px;
   color: #4A5568;
   margin-bottom: 60px;
+}
+
+@media (max-width: 768px) {
+  .cta-subtitle {
+    margin-bottom: 40px;
+  }
 }
 
 .cta-inner-banner {
@@ -34,11 +46,24 @@
   box-shadow: 0 40px 100px rgba(0, 0, 0, 0.2);
 }
 
+@media (max-width: 768px) {
+  .cta-inner-banner {
+    padding: 60px 20px;
+    border-radius: 24px;
+  }
+}
+
 .inner-cta-title {
   font-size: 40px;
   font-weight: 800;
   color: var(--white);
   margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .inner-cta-title {
+    font-size: 28px;
+  }
 }
 
 .cta-text {
@@ -49,10 +74,24 @@
   line-height: 1.6;
 }
 
+@media (max-width: 768px) {
+  .cta-text {
+    font-size: 14px;
+  }
+}
+
 .cta-actions {
   display: flex;
   justify-content: center;
   gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .cta-actions {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
 }
 
 .btn-request {
@@ -64,6 +103,14 @@
   text-decoration: none;
   box-shadow: 0 10px 25px rgba(255, 165, 0, 0.3);
   transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .btn-request {
+    width: 100%;
+    max-width: 300px;
+  }
 }
 
 .btn-request:hover {
@@ -80,6 +127,14 @@
   border: 2px solid rgba(255, 255, 255, 0.6);
   text-decoration: none;
   transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .btn-talent-pool {
+    width: 100%;
+    max-width: 300px;
+  }
 }
 
 .btn-talent-pool:hover {
@@ -87,19 +142,3 @@
   border-color: var(--white);
 }
 
-@media (max-width: 900px) {
-  .inner-cta-title {
-    font-size: 32px;
-  }
-}
-
-@media (max-width: 600px) {
-  .cta-inner-banner {
-    padding: 50px 25px;
-    border-radius: 30px;
-  }
-  .cta-actions {
-    flex-direction: column;
-    gap: 15px;
-  }
-}
